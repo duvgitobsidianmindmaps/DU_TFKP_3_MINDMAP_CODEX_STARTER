@@ -1,0 +1,12 @@
+filters:
+  and:
+  - file.ext == "md"
+  - status == "needs_review"
+views:
+- type: table
+  name: Нужна проверка
+  order:
+  - file.name
+  - status
+  - truth_status
+  - source_refs

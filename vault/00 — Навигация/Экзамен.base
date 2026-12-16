@@ -1,0 +1,12 @@
+filters:
+  and:
+  - file.ext == "md"
+  - exam_refs.length > 0
+views:
+- type: table
+  name: Экзамен
+  order:
+  - file.name
+  - exam_refs
+  - status
+  - truth_status

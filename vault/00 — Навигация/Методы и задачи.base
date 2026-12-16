@@ -1,0 +1,11 @@
+filters:
+  and:
+  - file.ext == "md"
+  - kind == "method" || kind == "task"
+views:
+- type: table
+  name: Методы и задачи
+  order:
+  - file.name
+  - kind
+  - topics
