@@ -1,0 +1,654 @@
+{
+  "is_dirty": false,
+  "edge_fields": [
+    {
+      "label": "is_a"
+    },
+    {
+      "label": "has_subclass"
+    },
+    {
+      "label": "generalizes"
+    },
+    {
+      "label": "specialized_by"
+    },
+    {
+      "label": "has_property"
+    },
+    {
+      "label": "property_of"
+    },
+    {
+      "label": "requires"
+    },
+    {
+      "label": "required_by"
+    },
+    {
+      "label": "applies_to"
+    },
+    {
+      "label": "applicable_theorem"
+    },
+    {
+      "label": "concludes"
+    },
+    {
+      "label": "concluded_by"
+    },
+    {
+      "label": "uses_in_proof"
+    },
+    {
+      "label": "used_in_proof_by"
+    },
+    {
+      "label": "implies"
+    },
+    {
+      "label": "implied_by"
+    },
+    {
+      "label": "equivalent_to"
+    },
+    {
+      "label": "necessary_for"
+    },
+    {
+      "label": "has_necessary_condition"
+    },
+    {
+      "label": "sufficient_for"
+    },
+    {
+      "label": "has_sufficient_condition"
+    },
+    {
+      "label": "example_of"
+    },
+    {
+      "label": "has_example"
+    },
+    {
+      "label": "counterexample_to"
+    },
+    {
+      "label": "has_counterexample"
+    },
+    {
+      "label": "uses_result"
+    },
+    {
+      "label": "used_in_method_by"
+    },
+    {
+      "label": "solves_with"
+    },
+    {
+      "label": "solves_task"
+    },
+    {
+      "label": "ancestor_class"
+    },
+    {
+      "label": "inherited_property"
+    },
+    {
+      "label": "inherited_candidate"
+    }
+  ],
+  "edge_field_groups": [
+    {
+      "label": "classification",
+      "fields": [
+        "is_a",
+        "has_subclass",
+        "generalizes",
+        "specialized_by"
+      ]
+    },
+    {
+      "label": "properties",
+      "fields": [
+        "has_property",
+        "property_of"
+      ]
+    },
+    {
+      "label": "conditions",
+      "fields": [
+        "requires",
+        "required_by"
+      ]
+    },
+    {
+      "label": "applicability",
+      "fields": [
+        "applies_to",
+        "applicable_theorem"
+      ]
+    },
+    {
+      "label": "conclusions",
+      "fields": [
+        "concludes",
+        "concluded_by"
+      ]
+    },
+    {
+      "label": "proofs",
+      "fields": [
+        "uses_in_proof",
+        "used_in_proof_by"
+      ]
+    },
+    {
+      "label": "logic",
+      "fields": [
+        "implies",
+        "implied_by",
+        "equivalent_to",
+        "necessary_for",
+        "has_necessary_condition",
+        "sufficient_for",
+        "has_sufficient_condition"
+      ]
+    },
+    {
+      "label": "examples",
+      "fields": [
+        "example_of",
+        "has_example",
+        "counterexample_to",
+        "has_counterexample"
+      ]
+    },
+    {
+      "label": "applications",
+      "fields": [
+        "uses_result",
+        "used_in_method_by",
+        "solves_with",
+        "solves_task"
+      ]
+    },
+    {
+      "label": "inheritance",
+      "fields": [
+        "ancestor_class",
+        "inherited_property",
+        "inherited_candidate"
+      ]
+    }
+  ],
+  "implied_relations": {
+    "transitive": [
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "is_a"
+          }
+        ],
+        "close_field": "has_subclass",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "has_property"
+          }
+        ],
+        "close_field": "property_of",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "requires"
+          }
+        ],
+        "close_field": "required_by",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "applies_to"
+          }
+        ],
+        "close_field": "applicable_theorem",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "concludes"
+          }
+        ],
+        "close_field": "concluded_by",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "uses_in_proof"
+          }
+        ],
+        "close_field": "used_in_proof_by",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "implies"
+          }
+        ],
+        "close_field": "implied_by",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "equivalent_to"
+          }
+        ],
+        "close_field": "equivalent_to",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "necessary_for"
+          }
+        ],
+        "close_field": "has_necessary_condition",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "sufficient_for"
+          }
+        ],
+        "close_field": "has_sufficient_condition",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "generalizes"
+          }
+        ],
+        "close_field": "specialized_by",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "example_of"
+          }
+        ],
+        "close_field": "has_example",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "counterexample_to"
+          }
+        ],
+        "close_field": "has_counterexample",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "uses_result"
+          }
+        ],
+        "close_field": "used_in_method_by",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 1,
+        "chain": [
+          {
+            "field": "solves_with"
+          }
+        ],
+        "close_field": "solves_task",
+        "close_reversed": true
+      },
+      {
+        "name": "",
+        "rounds": 2,
+        "chain": [
+          {
+            "field": "is_a"
+          },
+          {
+            "field": "is_a"
+          }
+        ],
+        "close_field": "ancestor_class",
+        "close_reversed": false
+      },
+      {
+        "name": "",
+        "rounds": 2,
+        "chain": [
+          {
+            "field": "is_a"
+          },
+          {
+            "field": "ancestor_class"
+          }
+        ],
+        "close_field": "ancestor_class",
+        "close_reversed": false
+      },
+      {
+        "name": "",
+        "rounds": 2,
+        "chain": [
+          {
+            "field": "is_a"
+          },
+          {
+            "field": "has_property"
+          }
+        ],
+        "close_field": "inherited_property",
+        "close_reversed": false
+      },
+      {
+        "name": "",
+        "rounds": 2,
+        "chain": [
+          {
+            "field": "ancestor_class"
+          },
+          {
+            "field": "has_property"
+          }
+        ],
+        "close_field": "inherited_property",
+        "close_reversed": false
+      }
+    ]
+  },
+  "self_is_sibling": [],
+  "explicit_edge_sources": {
+    "typed_link": {},
+    "list_note": {
+      "default_neighbour_field": ""
+    },
+    "tag_note": {
+      "default_field": "is_a",
+      "default_sibling_field": ""
+    },
+    "regex_note": {
+      "default_field": "is_a"
+    },
+    "dendron_note": {
+      "enabled": false,
+      "delimiter": ".",
+      "default_field": "is_a",
+      "default_sibling_field": "",
+      "display_trimmed": false
+    },
+    "johnny_decimal_note": {
+      "enabled": false,
+      "delimiter": ".",
+      "default_field": "is_a",
+      "default_sibling_field": ""
+    },
+    "date_note": {
+      "enabled": false,
+      "date_format": "yyyy-MM-dd",
+      "default_field": "is_a",
+      "stretch_to_existing": false,
+      "week_start": "monday",
+      "week": {
+        "enabled": false,
+        "date_format": "kkkk-'W'WW",
+        "folder": "",
+        "next_field": "is_a",
+        "up_field": "is_a"
+      },
+      "month": {
+        "enabled": false,
+        "date_format": "yyyy-MM",
+        "folder": "",
+        "next_field": "is_a",
+        "up_field": "is_a"
+      },
+      "quarter": {
+        "enabled": false,
+        "date_format": "yyyy-'Q'q",
+        "folder": "",
+        "next_field": "is_a",
+        "up_field": "is_a"
+      },
+      "year": {
+        "enabled": false,
+        "date_format": "yyyy",
+        "folder": "",
+        "next_field": "is_a",
+        "up_field": "is_a"
+      }
+    },
+    "traverse_note": {
+      "default_field": "is_a"
+    },
+    "dataview_note": {
+      "default_field": "is_a"
+    }
+  },
+  "views": {
+    "page": {
+      "all": {
+        "sticky": false
+      },
+      "trail": {
+        "enabled": false,
+        "format": "grid",
+        "selection": "all",
+        "default_depth": 999,
+        "no_path_message": "",
+        "show_controls": true,
+        "merge_fields": false,
+        "field_group_labels": [
+          "classification"
+        ],
+        "show_node_options": {
+          "ext": false,
+          "folder": false,
+          "alias": false
+        }
+      },
+      "prev_next": {
+        "enabled": false,
+        "show_node_options": {
+          "ext": false,
+          "folder": false,
+          "alias": false
+        },
+        "field_group_labels": {
+          "prev": [],
+          "next": []
+        },
+        "period_rows": {
+          "week": false,
+          "month": false,
+          "quarter": false,
+          "year": false
+        }
+      }
+    },
+    "side": {
+      "matrix": {
+        "collapse": false,
+        "edge_sort_id": {
+          "field": "basename",
+          "order": 1
+        },
+        "custom_sort_fields": false,
+        "custom_sort_field_labels": [],
+        "show_node_options": {
+          "ext": false,
+          "folder": false,
+          "alias": false
+        },
+        "show_attributes": [
+          "source",
+          "implied_kind",
+          "round"
+        ],
+        "field_group_labels": [
+          "classification",
+          "properties",
+          "conditions",
+          "applicability",
+          "conclusions",
+          "proofs",
+          "logic",
+          "examples",
+          "applications"
+        ],
+        "lock_view": false,
+        "lock_path": ""
+      },
+      "tree": {
+        "collapse": false,
+        "show_attributes": [],
+        "merge_fields": false,
+        "default_depth": 5,
+        "lock_view": false,
+        "lock_path": "",
+        "field_group_labels": [
+          "classification"
+        ],
+        "edge_sort_id": {
+          "field": "basename",
+          "order": 1
+        },
+        "show_node_options": {
+          "ext": false,
+          "folder": false,
+          "alias": false
+        },
+        "find_root": false,
+        "find_root_field_group_labels": [
+          "classification"
+        ]
+      }
+    },
+    "codeblocks": {
+      "show_node_options": {
+        "ext": false,
+        "folder": false,
+        "alias": false
+      }
+    }
+  },
+  "commands": {
+    "rebuild_graph": {
+      "notify": true,
+      "trigger": {
+        "note_save": true,
+        "layout_change": false
+      },
+      "cache_inline_fields": false
+    },
+    "list_index": {
+      "default_options": {
+        "fields": [],
+        "indent": "\\t",
+        "link_kind": "wiki",
+        "show_attributes": [],
+        "field_group_labels": [],
+        "edge_sort_id": {
+          "order": 1,
+          "field": "basename"
+        },
+        "show_node_options": {
+          "ext": false,
+          "alias": true,
+          "folder": false
+        }
+      }
+    },
+    "freeze_implied_edges": {
+      "default_options": {
+        "destination": "frontmatter",
+        "included_fields": [],
+        "use_alias": true
+      }
+    },
+    "thread": {
+      "default_options": {
+        "destination": "frontmatter",
+        "target_path_template": "{{source.folder}}/{{attr.field}} {{source.basename}}"
+      }
+    },
+    "create_canvas": {
+      "default_options": {
+        "target_path_template": "{{source.folder}}/{{source.basename}} canvas",
+        "depth": 5,
+        "fields": [],
+        "field_group_labels": [],
+        "direction": "LR",
+        "semantic_sides": false
+      }
+    },
+    "edge_audit": {
+      "report_path": "Breadcrumbs Edge Audit.md",
+      "ignore_paths": []
+    }
+  },
+  "suggestors": {
+    "edge_field": {
+      "enabled": false,
+      "trigger": "."
+    }
+  },
+  "debug": {
+    "level": "SILENT"
+  },
+  "_bc_migrations": {
+    "tree_ups_with_downs_default": true,
+    "tree_find_root_default": true
+  },
+  "exclude_folders": []
+}
