@@ -2,7 +2,7 @@
   "relationshipTypes": [
     {
       "name": "is_a",
-      "color": "#6994CE",
+      "color": "#0032ff",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -13,18 +13,18 @@
     },
     {
       "name": "has_property",
-      "color": "#E4BB54",
+      "color": "#0032ff",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "dotted",
       "genealogy": false,
       "group": "Свойства",
       "declaresChild": false
     },
     {
       "name": "requires",
-      "color": "#62A9C5",
+      "color": "#ffaa00",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -35,7 +35,7 @@
     },
     {
       "name": "applies_to",
-      "color": "#C99A52",
+      "color": "#aa00ff",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -46,29 +46,29 @@
     },
     {
       "name": "concludes",
-      "color": "#50CDB8",
+      "color": "#ffaa00",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "double",
       "genealogy": false,
       "group": "Заключения",
       "declaresChild": false
     },
     {
       "name": "uses_in_proof",
-      "color": "#A285CB",
+      "color": "#ffaa00",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "dashed",
       "genealogy": false,
       "group": "Доказательства",
       "declaresChild": false
     },
     {
       "name": "implies",
-      "color": "#50A385",
+      "color": "#46cb46",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -79,7 +79,7 @@
     },
     {
       "name": "equivalent_to",
-      "color": "#50A385",
+      "color": "#46c846",
       "symmetric": true,
       "pair": false,
       "treeLayout": false,
@@ -90,7 +90,7 @@
     },
     {
       "name": "necessary_for",
-      "color": "#50A385",
+      "color": "#46c846",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -101,7 +101,7 @@
     },
     {
       "name": "sufficient_for",
-      "color": "#50A385",
+      "color": "#46c846",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -112,7 +112,7 @@
     },
     {
       "name": "generalizes",
-      "color": "#6994CE",
+      "color": "#0532ff",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -123,18 +123,18 @@
     },
     {
       "name": "example_of",
-      "color": "#8AAD82",
+      "color": "#aa00ff",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "dashed",
       "genealogy": false,
       "group": "Примеры",
       "declaresChild": false
     },
     {
       "name": "counterexample_to",
-      "color": "#CA7373",
+      "color": "#ff1414",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -145,22 +145,22 @@
     },
     {
       "name": "uses_result",
-      "color": "#C99A52",
+      "color": "#ffaa00",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "dashed",
       "genealogy": false,
       "group": "Применения",
       "declaresChild": false
     },
     {
       "name": "solves_with",
-      "color": "#C99A52",
+      "color": "#aa00ff",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "dotted",
+      "lineStyle": "dashed",
       "genealogy": false,
       "group": "Применения",
       "declaresChild": false
@@ -180,35 +180,35 @@
   "ringColorRules": [
     {
       "value": "object",
-      "color": "#619DE8"
+      "color": "#001eff"
     },
     {
       "value": "property",
-      "color": "#E4BB54"
+      "color": "#009dff"
     },
     {
       "value": "statement",
-      "color": "#51C58C"
+      "color": "#1eff00"
     },
     {
       "value": "formula",
-      "color": "#48C5D8"
+      "color": "#fff700"
     },
     {
       "value": "method",
-      "color": "#F29A52"
+      "color": "#8c00ff"
     },
     {
       "value": "example",
-      "color": "#A3CD65"
+      "color": "#db8fff"
     },
     {
       "value": "counterexample",
-      "color": "#EB6B72"
+      "color": "#ff000d"
     },
     {
       "value": "task",
-      "color": "#DD85C8"
+      "color": "#ffa200"
     },
     {
       "value": "external",
