@@ -1,5 +1,6 @@
 """Регрессии проекта реестра на принятой базе 45a494a."""
 import hashlib
+import json
 import re
 import unittest
 from collections import Counter
@@ -7,7 +8,8 @@ from copy import deepcopy
 
 from scripts.course import (ROOT, EDGES, FOLDERS, SECTIONS, assemble, census, number,
                             read, validate, validate_nodes)
-from scripts.course_views import schedule, views
+from scripts.course_views import component_sizes, schedule, views
+from scripts.validate import read_note
 
 
 class Registry(unittest.TestCase):
@@ -18,17 +20,63 @@ class Registry(unittest.TestCase):
         cls.by_num = {number(x): x for x in cls.index}
         cls.files = views(cls.index, cls.exam)
 
+    def assert_preserved(self, baseline, vertex, path, raw):
+        data, body = read_note(raw.decode("utf-8"))
+        attrs = {k: v for k, v in data.items() if k not in EDGES}
+        payload = json.dumps([path.as_posix(), attrs, body], sort_keys=True, ensure_ascii=False)
+        self.assertEqual(hashlib.sha256(payload.encode()).hexdigest(), baseline["sha256"])
+        for field, targets in baseline["relations"].items():
+            expected = {self.by_num[n] for n in targets}
+            self.assertLessEqual(expected, set(vertex["relations"].get(field, [])), field)
+
     def test_accepted_paths_and_contents(self):
-        h = hashlib.sha256()
-        files = sorted(path for folder in set(FOLDERS.values())
-                       for path in (ROOT / "vault" / folder).rglob("*.md"))
-        files = [p for p in files if re.search(r"^id: TFKP-(?:DEMO|PILOT)-", p.read_text(), re.M)]
-        self.assertEqual(len(files), 59)
-        for path in files:
-            h.update(path.relative_to(ROOT).as_posix().encode() + b"\0" + path.read_bytes())
-        self.assertEqual(h.hexdigest(), "26e385364a9bbde4d9596b813b4b11bdbf755dc822c0d9e3b3749f1663970a1c")
-        old = [v for v in self.vertices if v["implementation"] == "pilot"]
-        self.assertEqual(sum(len(t) for v in old for t in v["relations"].values()), 178)
+        fixture = ROOT / "tests/fixtures/accepted-2a09cd4.jsonl"
+        accepted = [json.loads(line) for line in fixture.read_text().splitlines()]
+        ids = {row["id"] for row in accepted}
+        self.assertEqual(len(accepted), 93)
+        self.assertEqual(len(ids), 93)
+        original = []
+        current = []
+        for row in accepted:
+            uid = row["id"]
+            with self.subTest(uid=uid):
+                v = self.index[uid]
+                self.assertNotEqual(v["implementation"], "planned")
+                path = (ROOT / "vault" / FOLDERS[v["kind"]] / (v["title"] + ".md")).relative_to(ROOT)
+                self.assert_preserved(row, v, path, (ROOT / path).read_bytes())
+                original.extend((uid, f, self.by_num[t]) for f, ts in row["relations"].items() for t in ts)
+                current.extend((uid, f, t) for f, ts in v["relations"].items() for t in ts)
+        self.assertEqual(Counter(self.index[u]["implementation"] for u, _, _ in original),
+                         {"pilot": 178, "implemented": 49})
+        self.assertEqual(component_sizes(ids, original), [59, 27, 7])
+        self.assertEqual(component_sizes(ids, current), [93])
+        block = {uid for uid in ids if self.index[uid]["implementation"] == "implemented"}
+        self.assertEqual(component_sizes(block, original), [27, 7])
+        self.assertEqual(component_sizes(block, current), [34])
+
+    def test_preservation_mutations(self):
+        row = json.loads((ROOT / "tests/fixtures/accepted-2a09cd4.jsonl").read_text().splitlines()[0])
+        v = self.index[row["id"]]
+        path = (ROOT / "vault" / FOLDERS[v["kind"]] / (v["title"] + ".md")).relative_to(ROOT)
+        raw = (ROOT / path).read_bytes()
+        self.assert_preserved(row, v, path, raw)  # Добавленное is_a допустимо.
+        for changed in [raw + b"!", raw.replace(b"DEMO-0001", b"DEMO-0002"),
+                        raw.replace(b"PDF 34", b"PDF 33")]:
+            with self.assertRaises(AssertionError):
+                self.assert_preserved(row, v, path, changed)
+        changed = deepcopy(v)
+        changed["relations"]["applies_to"] = changed["relations"].pop("requires")
+        with self.assertRaises(AssertionError):
+            self.assert_preserved(row, changed, path, raw)
+        for replacement in [[], [self.by_num[29]]]:
+            changed = deepcopy(v)
+            changed["relations"]["requires"] = replacement
+            with self.assertRaises(AssertionError):
+                self.assert_preserved(row, changed, path, raw)
+
+    def test_weak_components_ignore_outside_vertices(self):
+        edges = [(1, "requires", 2), (3, "requires", 2), (5, "requires", 3), (5, "requires", 4)]
+        self.assertEqual(component_sizes({1, 2, 3, 4}, edges), [3, 1])
 
     def test_registry_scope(self):
         self.assertEqual(set(v["kind"] for v in self.vertices), set(FOLDERS))

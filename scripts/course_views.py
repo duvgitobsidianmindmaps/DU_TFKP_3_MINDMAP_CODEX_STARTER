@@ -128,7 +128,7 @@ def summary(index, questions):
              f"**Вершин — {len(vs)}** · {len(present)} реализованных заметок и {len(planned)} будущих. "
              f"**Прямых связей — {sum(a.values()) + sum(b.values())}** · {sum(a.values())} в YAML "
              f"и {sum(b.values())} предложений.",
-             "[План по PR](PLAN.md) · [Межраздельные связи](DEPENDENCIES.md) · "
+             "[План по PR](PLAN.md) · [Связность и межраздельные связи](DEPENDENCIES.md) · "
              "[Пробелы и спорные места](GAPS.md) · [Исходные данные и сборка](../registry/README.md#этап-3)",
              f"Вершин без прямого экзаменационного пункта — {sum(not v['exam'] for v in vs)}. "
              f"Без теоретического указателя — {sum(v['evidence'] == 'unlocated' for v in vs)}. "
@@ -179,17 +179,55 @@ def exam_counts(questions, book):
     return [f"[{book}]({book}.md)", len(base), len(qs), *(count[k] for k in COVERAGE)]
 
 
+def component_sizes(vertices, edges):
+    """Слабые компоненты индуцированного графа, включая одиночные вершины."""
+    adjacent = {uid: set() for uid in vertices}
+    for source, field, target in edges:
+        if source in adjacent and target in adjacent:
+            adjacent[source].add(target)
+            adjacent[target].add(source)
+    unseen = set(adjacent)
+    sizes = []
+    while unseen:
+        stack = [unseen.pop()]
+        size = 0
+        while stack:
+            node = stack.pop()
+            size += 1
+            for other in adjacent[node] & unseen:
+                unseen.remove(other)
+                stack.append(other)
+        sizes.append(size)
+    return sorted(sizes, reverse=True)
+
+
 def dependencies(index):
     pairs = defaultdict(list)
-    for u in index.values():
+    present = {uid for uid, v in index.items() if v["implementation"] != "planned"}
+    direct, cross = [], []
+    for uid, u in index.items():
         for field, targets in u["relations"].items():
             for t in targets:
                 v = index[t]
+                stages = {u["implementation"], v["implementation"]}
+                row = [link(u) + " " + escape(u["title"]), field, link(v) + " " + escape(v["title"])]
+                stage = "planned"
+                if uid in present and t in present:
+                    direct.append((uid, field, t))
+                    stage = "pilot" if stages == {"pilot"} else "implemented"
+                    if len(stages) > 1:
+                        cross.append(row)
                 if u["section"] != v["section"]:
-                    pairs[u["section"], v["section"]].append(
-                        [link(u) + " " + escape(u["title"]), field, link(v) + " " + escape(v["title"]),
-                         STAGE[u["implementation"]]])
-    lines = ["# Межраздельные связи", HOME,
+                    pairs[u["section"], v["section"]].append([*row, STAGE[stage]])
+    sizes = component_sizes(present, direct)
+    lines = ["# Карта зависимостей", HOME,
+             "## Реализованный граф",
+             f"Заметок — {len(present)}, прямых рёбер YAML — {len(direct)}. "
+             f"Число компонент слабой связности — {len(sizes)}. Вершин в каждой — {', '.join(map(str, sizes))}. "
+             "Направление опускается только при обходе. План, ссылки в тексте и автоматические выводы исключены.",
+             f"Прямые связи между пилотом и последующими заметками, включая связи внутри разделов ({len(cross)})",
+             table(["Откуда", "Связь", "Куда"], cross),
+             "## Межраздельные связи с учётом плана",
              f"Вне своего раздела заканчиваются {sum(map(len, pairs.values()))} прямых рёбер. "
              "Строка — исходный раздел, столбец — целевой. Направление задано смыслом отношения. "
              "Симметричная эквивалентность записана один раз.",

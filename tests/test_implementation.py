@@ -1,5 +1,6 @@
 """Реализованные заметки и переход от плана к проверенному ответу."""
 import hashlib
+import json
 import re
 import unittest
 from copy import deepcopy
@@ -9,7 +10,7 @@ from xml.etree import ElementTree
 import yaml
 
 from scripts.course import ROOT, FOLDERS, assemble, number, read, rows, validate_nodes
-from scripts.validate import read_note
+from scripts.validate import inherited_paths, read_note, validate
 
 
 class Implementation(unittest.TestCase):
@@ -71,15 +72,63 @@ class Implementation(unittest.TestCase):
         self.assertFalse(exam[0]["pending"])
 
     def test_cross_stage_links(self):
-        # Проверяем допустимость связи с пилотом на копии. Файлы пилота неизменны.
+        for n, field, targets in [
+            (1, "is_a", {128}), (2, "requires", {102}),
+            (4, "requires", {103, 128}), (5, "requires", {102, 103, 128}),
+            (6, "requires", {102, 128}), (9, "requires", {102}),
+            (11, "requires", {128}), (17, "uses_in_proof", {110}),
+            (29, "requires", {103}), (30, "requires", {103}),
+            (127, "requires", {101, 102}),
+        ]:
+            with self.subTest(n=n, field=field):
+                actual = self.index[self.by_num[n]]["relations"].get(field, [])
+                self.assertLessEqual(targets, {number(t) for t in actual})
         vs = deepcopy(self.index)
-        vs[self.by_num[1]]["relations"]["is_a"] = [self.by_num[128]]
-        validate_nodes(vs.values())
-        vs[self.by_num[128]]["relations"]["requires"] = [self.by_num[121]]
+        planned = next(uid for uid, v in vs.items() if v["implementation"] == "planned"
+                       and v["kind"] == "object")
+        vs[self.by_num[128]]["relations"]["requires"] = [planned]
         with self.assertRaises(ValueError):
             validate_nodes(vs.values())
 
+    def test_single_value_inheritance(self):
+        notes, edges, errors = validate(ROOT / "vault")
+        self.assertFalse(errors)
+        names = {number(d["id"]): name for name, d in notes.items()}
+        for chain in [(1, 128), (2, 1, 128), (3, 2, 1, 128)]:
+            start = names[chain[0]]
+            path = tuple(names[i] for i in chain)
+            self.assertIn(path, inherited_paths(edges, start)[names[130]])
+            self.assertNotIn(names[130], edges[start]["has_property"])
+            self.assertNotIn(names[127], edges[start]["is_a"])
+        self.assertNotIn(names[130], inherited_paths(edges, names[129]))
+
+    def test_binomial_roots_plan(self):
+        by_id = {q["id"]: q for q in self.exam}
+        vieta = self.by_num[150]
+        self.assertEqual(self.index[vieta]["kind"], "external")
+        self.assertIn(vieta, by_id["EX2016/7.4.4"]["vertices"])
+        method = self.index[self.by_num[149]]["relations"]
+        self.assertIn(self.by_num[114], method["requires"])
+        self.assertLessEqual({112, 138, 163}, {number(t) for t in method["uses_result"]})
+        for i, task in enumerate((1113, 1114), 1):
+            q = by_id[f"EX2016/2.4.{i}"]
+            self.assertLessEqual({task, 149, 112, 163}, {number(t) for t in q["vertices"]})
+            self.assertNotIn(vieta, q["pending"])
+            # Обход зависимостей для подготовки ответа, без логического вывода.
+            todo, seen = list(q["vertices"]), set()
+            while todo:
+                uid = todo.pop()
+                if uid in seen:
+                    continue
+                seen.add(uid)
+                for targets in self.index[uid]["relations"].values():
+                    todo.extend(targets)
+            self.assertNotIn(vieta, seen)
+            self.assertLessEqual({112, 114, 138}, {number(t) for t in seen})
+
     def test_section_01a_routes(self):
+        fixture = ROOT / "tests/fixtures/accepted-2a09cd4.jsonl"
+        block = {json.loads(line)["id"] for line in fixture.read_text().splitlines()}
         for n, field, expected in [
             (114, "is_a", {101}), (114, "requires", set()),
             (128, "is_a", {127}), (128, "has_property", {130}),
@@ -90,7 +139,9 @@ class Implementation(unittest.TestCase):
         ]:
             v = self.index[self.by_num[n]]
             self.assertEqual(v["implementation"], "implemented")
-            self.assertEqual({number(t) for t in v["relations"].get(field, [])}, expected)
+            # Точные сравнения внутри исходного блока допускают выход к следующим этапам.
+            actual = {number(t) for t in v["relations"].get(field, []) if t in block}
+            self.assertEqual(actual, expected)
 
     def test_construction_figures(self):
         for n, count in [(1106, 5), (1110, 1)]:
