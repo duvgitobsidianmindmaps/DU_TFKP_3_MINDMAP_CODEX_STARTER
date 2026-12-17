@@ -13,7 +13,7 @@
     },
     {
       "name": "has_property",
-      "color": "#6994CE",
+      "color": "#E4BB54",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -46,7 +46,7 @@
     },
     {
       "name": "concludes",
-      "color": "#50A385",
+      "color": "#50CDB8",
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
@@ -116,7 +116,7 @@
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "dashed",
       "genealogy": false,
       "group": "Классификация",
       "declaresChild": false
@@ -160,7 +160,7 @@
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "dotted",
       "genealogy": false,
       "group": "Применения",
       "declaresChild": false
@@ -176,8 +176,45 @@
   "showMissingNotes": false,
   "localGraphDepth": 1,
   "animateLayout": false,
-  "ringColorProperty": "",
-  "ringColorRules": [],
+  "ringColorProperty": "kind",
+  "ringColorRules": [
+    {
+      "value": "object",
+      "color": "#619DE8"
+    },
+    {
+      "value": "property",
+      "color": "#E4BB54"
+    },
+    {
+      "value": "statement",
+      "color": "#51C58C"
+    },
+    {
+      "value": "formula",
+      "color": "#48C5D8"
+    },
+    {
+      "value": "method",
+      "color": "#F29A52"
+    },
+    {
+      "value": "example",
+      "color": "#A3CD65"
+    },
+    {
+      "value": "counterexample",
+      "color": "#EB6B72"
+    },
+    {
+      "value": "task",
+      "color": "#DD85C8"
+    },
+    {
+      "value": "external",
+      "color": "#A5ABB5"
+    }
+  ],
   "topLeftIconProperty": "",
   "topRightIconProperty": "",
   "bottomLeftIconProperty": "",
