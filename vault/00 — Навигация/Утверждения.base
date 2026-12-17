@@ -1,0 +1,13 @@
+filters:
+  and:
+  - file.ext == "md"
+  - kind == "statement"
+  - truth_status == true
+views:
+- type: table
+  name: Утверждения
+  order:
+  - file.name
+  - statement_kind
+  - status
+  - topics

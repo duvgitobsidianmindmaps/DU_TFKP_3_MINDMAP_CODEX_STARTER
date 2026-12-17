@@ -83,7 +83,7 @@
       "symmetric": true,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "double",
       "genealogy": false,
       "group": "Логика",
       "declaresChild": false
@@ -94,7 +94,7 @@
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "dashed",
       "genealogy": false,
       "group": "Логика",
       "declaresChild": false
@@ -105,7 +105,7 @@
       "symmetric": false,
       "pair": false,
       "treeLayout": false,
-      "lineStyle": "solid",
+      "lineStyle": "dotted",
       "genealogy": false,
       "group": "Логика",
       "declaresChild": false
