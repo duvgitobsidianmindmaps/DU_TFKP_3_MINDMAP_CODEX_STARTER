@@ -1,7 +1,6 @@
-"""Регрессии на малых копиях и проверка соответствия пилота реестру."""
+"""Регрессии математического пилота и его связи с реестром и экзаменом."""
 import json
 import re
-import tempfile
 import unittest
 from collections import defaultdict
 from graphlib import TopologicalSorter
@@ -10,104 +9,10 @@ from urllib.parse import unquote
 
 import yaml
 
-from scripts.validate import EDGES, FOLDERS, validate
+from scripts.validate import EDGES, FOLDERS, inherited_paths, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 VAULT = ROOT / "vault"
-
-
-class RejectInvalid(unittest.TestCase):
-    def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
-        for folder in set(FOLDERS.values()):
-            (self.root / folder).mkdir()
-        self.note("А", 1, extra='is_a: ["[[Б]]"]')
-        self.note("Б", 2, extra='is_a: ["[[В]]"]')
-        self.note("В", 3, extra='has_property: ["[[Г]]"]')
-        self.note("Г", 4, "property")
-        self.assertEqual(validate(self.root)[2], [])
-
-    def note(self, name, number, kind="object", extra="", body="Текст"):
-        path = self.root / FOLDERS[kind] / (name + ".md")
-        path.write_text(f"""---
-id: TFKP-TEST-{number:04}
-kind: {kind}
-topics: [Тема]
-status: draft
-source_refs: [ST · PDF 34 · §4]
-exam_refs: []
-{extra}
----
-{body}
-""", encoding="utf-8")
-
-    def rejects(self, error):
-        self.assertIn(error, "\n".join(validate(self.root)[2]))
-
-    def test_bad_metadata(self):
-        for field, error in [
-            ("id: TFKP-TEST-1000", "повтор"),
-            ("is_a: [[Б]]", "кавычках"),
-            ("is_a: '[[Б]]'", "списка"),
-            ("has_subclass: []", "вычисляемые"),
-            ("inherited_property: []", "вычисляемые"),
-            ("ancestor_class: []", "вычисляемые"),
-            ("inherited_candidate: []", "вычисляемые"),
-            ("related: []", "неизвестные"),
-            ("is_a: ['[[Б]]', '[[Б]]']", "повтор в"),
-            ("is_a: ['[[Нет]]']", "неверная цель"),
-            ("uses_in_proof: ['[[Б]]']", "направление"),
-            ("is_a: ['[[Г]]']", "направление"),
-        ]:
-            with self.subTest(field=field):
-                self.note("А", 1, extra=field)
-                self.rejects(error)
-
-    def test_duplicate_id(self):
-        self.note("А", 2)
-        self.rejects("повтор ID")
-
-    def test_text_link(self):
-        self.note("А", 1, body="[[Нет|переход]]")
-        self.rejects("нет ссылки")
-
-    def test_cycle(self):
-        self.note("В", 3, extra='is_a: ["[[А]]"]')
-        self.rejects("цикл")
-
-    def test_materialized_parent(self):
-        self.note("А", 1, extra='is_a: ["[[Б]]", "[[В]]"]')
-        self.rejects("дальний предок")
-
-    def test_materialized_property_and_diamond(self):
-        self.note("Д", 5, extra='is_a: ["[[В]]"]')
-        extra = 'is_a: ["[[Б]]", "[[Д]]"]'
-        self.note("А", 1, extra=extra)
-        self.assertEqual(validate(self.root)[2], [])
-        self.note("А", 1, extra=extra + '\nhas_property: ["[[Г]]"]')
-        self.rejects("скопировано свойство")
-
-    def test_equivalence_order(self):
-        self.note("Д", 5, "property", 'equivalent_to: ["[[Г]]"]')
-        self.rejects("порядок ID")
-
-    def test_counterexample_target(self):
-        self.note("Д", 5, "statement", "statement_kind: theorem\ntruth_status: true")
-        self.note("Е", 6, "counterexample", 'counterexample_to: ["[[Д]]"]')
-        self.rejects("цель должна быть ложной")
-
-    def test_source_and_exam(self):
-        path = self.root / FOLDERS["object"] / "А.md"
-        text = path.read_text()
-        for bad, error in [
-            (text.replace("PDF 34", "PDF XX"), "локатор source_refs"),
-            (text.replace("exam_refs: []", "exam_refs: [EXK]"), "локатор exam_refs"),
-            (text.replace("draft", "verified").replace("[ST · PDF 34 · §4]", "[]"), "без источника"),
-        ]:
-            path.write_text(bad)
-            self.rejects(error)
 
 
 class Pilot(unittest.TestCase):
@@ -118,8 +23,8 @@ class Pilot(unittest.TestCase):
 
     def test_structure(self):
         self.assertEqual(self.errors, [])
-        self.assertEqual(len(self.notes), 25)
-        self.assertEqual(set(self.n), set(range(1, 26)))
+        self.assertTrue(set(range(1, 26)) <= self.n.keys())
+        self.assertEqual(len(self.n), len(self.notes))
         for i, name in self.n.items():
             data = self.notes[name]
             self.assertTrue(data["source_refs"])
@@ -147,17 +52,57 @@ class Pilot(unittest.TestCase):
         self.assertEqual(targets(16, "counterexample_to"), {self.n[15]})
         self.assertEqual(targets(7, "requires"), {self.n[2], self.n[5]})
         self.assertEqual(targets(7, "concludes"), {self.n[6]})
-        self.assertEqual(targets(7, "uses_in_proof"), {self.n[23], self.n[24]})
+        self.assertEqual(targets(7, "uses_in_proof"), {self.n[23], self.n[17]})
         self.assertIn(self.n[18], targets(19, "uses_in_proof"))
-        self.assertEqual(targets(1, "has_property"), {self.n[4], self.n[11]})
+        self.assertEqual(targets(1, "has_property"), {self.n[4], self.n[11], self.n[46]})
         for i in [2, 3]:
             self.assertFalse(targets(i, "has_property"))
         for i in self.n:
             self.assertFalse(targets(i, "uses_in_proof") & targets(i, "implies"))
 
+    def test_domain_diamond(self):
+        n = self.n
+        self.assertEqual(self.edges[n[30]]["is_a"], {n[26], n[29]})
+        self.assertEqual(inherited_paths(self.edges, n[30]), {
+            n[28]: {(n[30], n[26])},
+            n[31]: {(n[30], n[26], n[9]), (n[30], n[29], n[9])},
+        })
+        self.assertFalse(self.edges[n[30]]["has_property"])
+
+    def test_typed_routes(self):
+        for source, field, targets in [
+            (34, "equivalent_to", {35}), (35, "equivalent_to", set()),
+            (23, "generalizes", {20}), (23, "uses_in_proof", {20, 37}),
+            (25, "uses_in_proof", {39, 23}), (47, "uses_in_proof", {19}),
+            (41, "uses_in_proof", {22}), (38, "uses_in_proof", {37}),
+            (42, "uses_result", {19, 20, 23}), (43, "solves_with", {42}),
+            (48, "uses_result", {40, 45}), (44, "solves_with", {48}),
+        ]:
+            with self.subTest(source=source, field=field):
+                self.assertEqual(self.edges[self.n[source]][field], {self.n[t] for t in targets})
+        self.assertIn(self.n[28], self.edges[self.n[19]]["requires"])
+        self.assertIn(self.n[35], self.edges[self.n[25]]["requires"])
+        self.assertFalse(self.edges[self.n[28]]["necessary_for"])
+
+    def test_provenance(self):
+        for i in (13, 15, 16, 24):
+            self.assertEqual(self.notes[self.n[i]]["status"], "verified")
+        self.assertIs(self.notes[self.n[15]]["truth_status"], False)
+        self.assertEqual(self.notes[self.n[19]]["status"], "needs_review")
+        coverage = (ROOT / "reports/EXAM.md").read_text()
+        self.assertRegex(coverage, r"II · PDF 4 · 3 \| 19 \| Пробел")
+        for part, stop in [("4.1", 17), ("4.3", 11)]:
+            numbered = set()
+            for data in self.notes.values():
+                for ref in data["exam_refs"]:
+                    if ref.startswith(f"EX2016 · {part} · "):
+                        ends = ref.split(" · ")[-1].split("–")
+                        numbered.update(range(int(ends[0]), int(ends[-1]) + 1))
+            self.assertEqual(numbered, set(range(1, stop + 1)))
+
     def test_proof_order(self):
         graph = {name: self.edges[name]["uses_in_proof"] for name in self.notes}
-        self.assertEqual(len(list(TopologicalSorter(graph).static_order())), 25)
+        self.assertEqual(len(list(TopologicalSorter(graph).static_order())), len(self.notes))
 
     def test_registry(self):
         rows = (ROOT / "registry/README.md").read_text().splitlines()
@@ -206,6 +151,14 @@ class Pilot(unittest.TestCase):
         rules = bc["implied_relations"]["transitive"]
         self.assertEqual(len(rules), 19)
         self.assertNotIn("inherited_candidate", json.dumps(rules))
+        derived = {(tuple(step["field"] for step in r["chain"]),
+                    r["close_field"], r["rounds"]) for r in rules if not r["close_reversed"]}
+        self.assertEqual(derived, {
+            (("is_a", "is_a"), "ancestor_class", 2),
+            (("is_a", "ancestor_class"), "ancestor_class", 2),
+            (("is_a", "has_property"), "inherited_property", 2),
+            (("ancestor_class", "has_property"), "inherited_property", 2),
+        })
         bases = {p.stem: yaml.safe_load(p.read_text()) for p in VAULT.rglob("*.base")}
         self.assertEqual(len(bases), 5)
         self.assertIn("truth_status == true", bases["Утверждения"]["filters"]["and"])

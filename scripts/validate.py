@@ -108,6 +108,27 @@ def read_note(text):
     return data, body
 
 
+def inherited_paths(edges, start):
+    """Сгруппировать свойства по цели, сохраняя цепочки до класса-источника.
+
+    Использовать для выборочной диагностики после проверки графа.
+    Не материализует рёбра в edges или в заметках.
+    """
+    result = defaultdict(set)
+    stack = [(start,)]
+    while stack:
+        path = stack.pop()
+        node = edges.get(path[-1], {})
+        if len(path) > 1:
+            for prop in node.get("has_property", ()):
+                result[prop].add(path)
+        for parent in node.get("is_a", ()):
+            if parent in path:
+                raise ValueError("цикл is_a")
+            stack.append((*path, parent))
+    return dict(result)
+
+
 def check_inheritance(notes, edges, errors):
     parents = {name: edges[name]["is_a"] for name in notes}
     try:
