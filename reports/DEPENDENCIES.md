@@ -1,4 +1,4 @@
-<!-- Сборка из registry/*.jsonl и принятых заметок. python -m scripts.course --write -->
+<!-- Сборка из registry/*.jsonl и реализованных заметок. python -m scripts.course --write -->
 # Межраздельные связи
 
 [Сводка и обозначения](../reports/COURSE.md)

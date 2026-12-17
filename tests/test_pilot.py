@@ -20,11 +20,13 @@ class Pilot(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.notes, cls.edges, cls.errors = validate(VAULT)
+        cls.notes = {name: d for name, d in cls.notes.items()
+                     if d["id"].startswith(("TFKP-DEMO-", "TFKP-PILOT-"))}
         cls.n = {int(d["id"].split("-")[-1]): name for name, d in cls.notes.items()}
 
     def test_structure(self):
         self.assertEqual(self.errors, [])
-        self.assertTrue(set(range(1, 49)) <= self.n.keys())
+        self.assertEqual(set(range(1, 60)), set(self.n))
         self.assertEqual(len(self.n), len(self.notes))
         for i, name in self.n.items():
             data = self.notes[name]

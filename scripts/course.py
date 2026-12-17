@@ -22,7 +22,7 @@ SECTIONS = dict(enumerate([
     "Операционное исчисление",
     "Метод перевала",
 ], 1))
-COVERAGE = {"pilot": "пилот", "partial": "часть", "planned": "план", "gap": "пробел"}
+COVERAGE = {"pilot": "пилот", "reviewed": "сверено", "partial": "часть", "planned": "план", "gap": "пробел"}
 # Независимая опись маркеров и номеров в двух PDF. Четвёрки для EX2016 идут по .1–.4.
 COUNTS = [
     (14, 6, 5, 4), (12, 2, 2, 4), (12, 4, 4, 7), (17, 8, 11, 10),
@@ -74,19 +74,35 @@ def rows(name):
             (ROOT / "registry" / (name + ".jsonl")).read_text(encoding="utf-8").splitlines()]
 
 
+def exam_ref(key, pdf):
+    book, code = key.split("/")
+    group, tail = code.rsplit(".", 1)
+    if book == "EXK":
+        group = group.split(".")[0]
+    return f"{book} · {group} · PDF {pdf.replace('-', '–')} · {tail}"
+
+
 def read():
     notes, edges, errors = validate(ROOT / "vault")
     require(not errors, errors)
     index = {name: data["id"] for name, data in notes.items()}
     names = {uid: name for name, uid in index.items()}
     pilot = rows("pilot")
-    require(len(pilot) == len(notes) == 59 and {v["id"] for v in pilot} == set(names),
-            "Состав пилота изменён")
-    for v in pilot:
+    implemented = rows("implemented")
+    actual = pilot + implemented
+    require(len(actual) == len(notes) and {v["id"] for v in actual} == set(names),
+            "Набор ID заметок не совпадает с реестром реализации")
+    pilot_ids = {v["id"] for v in pilot}
+    for v in actual:
+        uid = v["id"]
+        stage = "pilot" if uid in pilot_ids else "implemented"
+        require(uid.startswith(("TFKP-PILOT-", "TFKP-DEMO-") if stage == "pilot"
+                               else "TFKP-COURSE-"), uid)
+        require(v.keys() <= {"id", "section", "summary", "conditions", "alternative"}, uid)
         name = names[v["id"]]
         d = notes[name]
         v.update(title=name, kind=d["kind"], aliases=d.get("aliases", []),
-                 implementation="pilot", review=d["status"], sources=d["source_refs"],
+                 implementation=stage, exam_refs=d["exam_refs"], review=d["status"], sources=d["source_refs"],
                  relations={k: sorted(index[t] for t in values)
                             for k, values in edges[name].items() if values})
         if d["kind"] == "statement":
@@ -97,7 +113,7 @@ def read():
     for v in planned:
         require("review" not in v and "implementation" not in v, v["id"])
         v.update(implementation="planned", review="needs_review")
-    return pilot + planned, rows("questions")
+    return pilot + sorted(implemented + planned, key=lambda v: number(v["id"])), rows("questions")
 
 
 def norm(s):
@@ -118,6 +134,7 @@ def validate_nodes(vertices):
         require(n not in numbers and uid not in index, f"Повтор ID или номера {uid}")
         numbers.add(n)
         index[uid] = v
+        require(n > 0, uid)
         require(kind in FOLDERS and v["section"] in SECTIONS, uid)
         for field in ("aliases", "sources"):
             values = v[field]
@@ -136,7 +153,7 @@ def validate_nodes(vertices):
         else:
             require(not ({"statement_kind", "claim"} & v.keys()), uid)
         if v["implementation"] == "planned":
-            require(uid.startswith("TFKP-COURSE-") and n > 59 and v["review"] == "needs_review", uid)
+            require(uid.startswith("TFKP-COURSE-") and v["review"] == "needs_review", uid)
             for loc in v["sources"]:
                 require(re.fullmatch(r"(?:(?:ST PDF|MIN PDF|ST print) [1-9]\d*(?:-\d+)?|"
                                      r"EX2016 PDF \d+(?:-\d+)? §\d+\.\d+\.\d+[абв]*)", loc), loc)
@@ -154,6 +171,7 @@ def validate_nodes(vertices):
                 label = f"{uid} {field} → {target}"
                 require(target in index and uid != target, label)
                 other = index[target]
+                require(v["implementation"] == "planned" or other["implementation"] != "planned", label)
                 require(v["kind"] in src and other["kind"] in dst, label)
                 require(field != "equivalent_to" or uid < target, label)
                 require(v.get("claim") not in {"unresolved", "refuted"} or field == "requires", label)
@@ -181,17 +199,25 @@ def assemble(vertices, questions):
         require(q["topic"].strip() and q["need"].strip() and status in COVERAGE, key)
         require(status not in {"gap", "partial"} or q["issue"].strip(), key)
         require(isinstance(required, list), key)
+        complete = status in {"pilot", "reviewed"}
         if q.get("extensions"):
-            require(status == "pilot" and all(index[x]["implementation"] == "planned"
-                                              for x in q["extensions"]), key)
-        if status == "pilot":
-            require(all(index[x]["review"] == "verified" for x in required), key)
+            require(complete and all(index[x]["implementation"] == "planned"
+                                     for x in q["extensions"]), key)
+        if complete:
+            require(all(index[x]["review"] == "verified" and
+                        index[x]["implementation"] != "planned" for x in required), key)
+            require((status == "pilot") == all(index[x]["implementation"] == "pilot"
+                                               for x in required), key)
+            if status == "reviewed":
+                require(q["detail"].strip() and not q["issue"].strip(), key)
+                if "метод" in q["need"]:
+                    require(any(index[x]["kind"] == "task" for x in required), key)
         if key in {"EXK/II.4.3", "EXK/II.5.8"}:
             require(status == "gap", key)
         if key == "EXK/II.5.8":
             require(all(number(x) != 411 for x in all_ids), key)
         missing = [x for x in required if index[x]["review"] != "verified"]
-        require(status == "pilot" or missing, key)
+        require(complete or missing or (status in {"partial", "gap"} and q["issue"].strip()), key)
         q["pending"] = missing
         q["sections"] = sorted({index[x]["section"] for x in required})
         for x in all_ids:
@@ -201,6 +227,10 @@ def assemble(vertices, questions):
         v["exam"] = reverse[uid]
         if v["implementation"] == "pilot":
             v["evidence"] = "pilot_verified" if v["review"] == "verified" else "proof_gap"
+        elif v["implementation"] == "implemented":
+            expected = {exam_ref(k, by_exam[k]["pdf"]) for k in v["exam"]}
+            require(set(v["exam_refs"]) == expected, f"exam_refs {uid}")
+            v["evidence"] = "verified" if v["review"] == "verified" else "needs_review"
         elif not v["sources"]:
             v["evidence"] = "unlocated"
         elif all(loc.startswith("EX") for loc in v["sources"]):

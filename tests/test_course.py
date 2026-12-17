@@ -22,6 +22,7 @@ class Registry(unittest.TestCase):
         h = hashlib.sha256()
         files = sorted(path for folder in set(FOLDERS.values())
                        for path in (ROOT / "vault" / folder).rglob("*.md"))
+        files = [p for p in files if re.search(r"^id: TFKP-(?:DEMO|PILOT)-", p.read_text(), re.M)]
         self.assertEqual(len(files), 59)
         for path in files:
             h.update(path.relative_to(ROOT).as_posix().encode() + b"\0" + path.read_bytes())
@@ -85,7 +86,7 @@ class Registry(unittest.TestCase):
                 book, group, pdf, tail = ref.split(" · ")
                 if book == "EXK":
                     group += "." + pdf.split()[1]
-                    if group == "I.1":
+                    if group == "I.1" and note["id"].startswith(("TFKP-PILOT-", "TFKP-DEMO-")):
                         tail = {"38": "40", "39": "41"}.get(tail, tail)
                 tail = tail.removeprefix(group + ".")
                 lo, _, hi = tail.partition("–")
