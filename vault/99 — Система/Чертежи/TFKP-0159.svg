@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="492" viewBox="0 0 800 492" role="img">
+<title>Сечение единичной сферы плоскостью Y = 0</title>
+<rect width="800" height="492" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="400" y="30" fill="#16324b" text-anchor="middle" font-size="21" font-weight="700">Стереографическая проекция   ·   Y = 0</text>
+<circle cx="290" cy="252" r="174" fill="#eef7fa" stroke="#007972" stroke-width="3"/>
+<path d="M49 252 L753 252" stroke="#627890" stroke-width="1.6"/>
+<path d="M290 449 L290 49" stroke="#627890" stroke-width="1.6"/>
+<path d="M753 252 L744 248" stroke="#627890" stroke-width="1.6"/>
+<path d="M290 49 L286 58" stroke="#627890" stroke-width="1.6"/>
+<path d="M753 252 L744 256" stroke="#627890" stroke-width="1.6"/>
+<path d="M290 49 L294 58" stroke="#627890" stroke-width="1.6"/>
+<text x="747" y="241" fill="#465f76" text-anchor="end" font-size="16" font-weight="400">X</text>
+<text x="302" y="57" fill="#465f76" text-anchor="start" font-size="16" font-weight="400">Z</text>
+<path d="M290 78 L638 252" stroke="#b04020" stroke-width="3"/>
+<circle cx="290" cy="78" r="5" fill="#b04020" stroke="#b04020" stroke-width="2"/>
+<circle cx="429.2" cy="147.6" r="5" fill="#b04020" stroke="#b04020" stroke-width="2"/>
+<circle cx="638" cy="252" r="5" fill="#b04020" stroke="#b04020" stroke-width="2"/>
+<circle cx="290" cy="426" r="5" fill="#007972" stroke="#007972" stroke-width="2"/>
+<circle cx="290" cy="252" r="5" fill="#16324b" stroke="#16324b" stroke-width="2"/>
+<text x="270" y="71" fill="#b04020" text-anchor="end" font-size="19" font-weight="400">N ↔ ∞</text>
+<text x="453" y="132" fill="#b04020" text-anchor="start" font-size="19" font-weight="400">P (4/5, 0, 3/5)</text>
+<text x="638" y="281" fill="#b04020" text-anchor="middle" font-size="19" font-weight="400">z = 2</text>
+<text x="324" y="452" fill="#007972" text-anchor="start" font-size="19" font-weight="400">S ↔ 0</text>
+<text x="270" y="277" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">O</text>
+<text x="91" y="277" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">−1</text>
+<text x="479" y="277" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">1</text>
+<text x="400" y="473" fill="#465f76" text-anchor="middle" font-size="17" font-weight="400">Прямая через полюс N и точку P пересекает экваториальную плоскость при X = 2.</text>
+</g>
+</svg>

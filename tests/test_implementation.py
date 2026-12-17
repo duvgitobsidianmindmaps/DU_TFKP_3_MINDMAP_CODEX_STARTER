@@ -60,11 +60,23 @@ class Implementation(unittest.TestCase):
     def test_file_alone_does_not_close_a_question(self):
         for key, field, value in [("EX2016/1.1.1", "detail", ""),
                                   ("EX2016/1.2.1", "vertices", [self.by_num[134]]),
-                                  ("EX2016/1.3.4", "coverage", "reviewed")]:
+                                  ("EX2016/1.3.4", "detail", "")]:
             qs = deepcopy(self.exam)
             next(q for q in qs if q["id"] == key)[field] = value
             with self.subTest(key=key), self.assertRaises(ValueError):
                 assemble(deepcopy(list(self.index.values())), qs)
+        # В 01b доказательство 1.3.4 появилось. Воспроизвести прежний пробел
+        # на копии и проверить именно этот вопрос, независимо от порядка опор.
+        vs = deepcopy(self.index)
+        vs[self.by_num[117]]["review"] = "needs_review"
+        qs = deepcopy(self.exam)
+        for q in qs:
+            if self.by_num[117] in q["vertices"]:
+                q.update(coverage="partial", issue="Переход к пределу не проверен")
+        target = next(q for q in qs if q["id"] == "EX2016/1.3.4")
+        target.update(coverage="reviewed", issue="")
+        with self.assertRaisesRegex(ValueError, r"EX2016/1\.3\.4"):
+            assemble(list(vs.values()), qs)
         qs = deepcopy(self.exam)
         qs[0].update(coverage="partial", issue="Не разобран один из случаев")
         _, exam = assemble(deepcopy(list(self.index.values())), qs)

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="394" viewBox="0 0 800 394" role="img">
+<title>Открытый круг и замкнутый диск</title>
+<rect width="800" height="394" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="200" y="30" fill="#16324b" text-anchor="middle" font-size="21" font-weight="700">|z| &lt; 1</text>
+<circle cx="200" cy="185" r="108" fill="#d7f2ef" stroke="#007972" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M40 185 L365 185" stroke="#627890" stroke-width="1.6"/>
+<path d="M200 320 L200 48" stroke="#627890" stroke-width="1.6"/>
+<path d="M365 185 L356 181" stroke="#627890" stroke-width="1.6"/>
+<path d="M200 48 L196 57" stroke="#627890" stroke-width="1.6"/>
+<path d="M365 185 L356 189" stroke="#627890" stroke-width="1.6"/>
+<path d="M200 48 L204 57" stroke="#627890" stroke-width="1.6"/>
+<text x="359" y="174" fill="#465f76" text-anchor="end" font-size="16" font-weight="400">Re</text>
+<text x="212" y="56" fill="#465f76" text-anchor="start" font-size="16" font-weight="400">Im</text>
+<circle cx="200" cy="185" r="6" fill="#007972" stroke="#007972" stroke-width="2"/>
+<text x="183" y="211" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">0</text>
+<text x="67" y="211" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">−1</text>
+<text x="176" y="276" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">−i</text>
+<text x="333" y="211" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">1</text>
+<text x="176" y="106" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">i</text>
+<text x="200" y="346" fill="#007972" text-anchor="middle" font-size="18" font-weight="400">Окружность исключена</text>
+<text x="600" y="30" fill="#16324b" text-anchor="middle" font-size="21" font-weight="700">|z| ≤ 1</text>
+<circle cx="600" cy="185" r="108" fill="#d7f2ef" stroke="#007972" stroke-width="3"/>
+<path d="M440 185 L765 185" stroke="#627890" stroke-width="1.6"/>
+<path d="M600 320 L600 48" stroke="#627890" stroke-width="1.6"/>
+<path d="M765 185 L756 181" stroke="#627890" stroke-width="1.6"/>
+<path d="M600 48 L596 57" stroke="#627890" stroke-width="1.6"/>
+<path d="M765 185 L756 189" stroke="#627890" stroke-width="1.6"/>
+<path d="M600 48 L604 57" stroke="#627890" stroke-width="1.6"/>
+<text x="759" y="174" fill="#465f76" text-anchor="end" font-size="16" font-weight="400">Re</text>
+<text x="612" y="56" fill="#465f76" text-anchor="start" font-size="16" font-weight="400">Im</text>
+<circle cx="600" cy="185" r="6" fill="#007972" stroke="#007972" stroke-width="2"/>
+<text x="583" y="211" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">0</text>
+<text x="467" y="211" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">−1</text>
+<text x="576" y="276" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">−i</text>
+<text x="733" y="211" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">1</text>
+<text x="576" y="106" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">i</text>
+<text x="600" y="346" fill="#007972" text-anchor="middle" font-size="18" font-weight="400">Окружность включена</text>
+<text x="400" y="375" fill="#465f76" text-anchor="middle" font-size="17" font-weight="400">В обоих случаях граница задана равенством |z| = 1.</text>
+</g>
+</svg>

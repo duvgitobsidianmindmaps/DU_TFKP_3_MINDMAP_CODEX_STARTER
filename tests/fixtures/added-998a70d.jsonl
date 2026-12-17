@@ -1,0 +1,11 @@
+{"id": "TFKP-DEMO-0001", "relations": {"is_a": [128]}}
+{"id": "TFKP-DEMO-0002", "relations": {"requires": [102]}}
+{"id": "TFKP-DEMO-0004", "relations": {"requires": [103, 128]}}
+{"id": "TFKP-DEMO-0005", "relations": {"requires": [102, 103, 128]}}
+{"id": "TFKP-DEMO-0006", "relations": {"requires": [102, 128]}}
+{"id": "TFKP-PILOT-0009", "relations": {"requires": [102]}}
+{"id": "TFKP-PILOT-0011", "relations": {"requires": [128]}}
+{"id": "TFKP-PILOT-0017", "relations": {"uses_in_proof": [110]}}
+{"id": "TFKP-PILOT-0029", "relations": {"requires": [103]}}
+{"id": "TFKP-PILOT-0030", "relations": {"requires": [103]}}
+{"id": "TFKP-COURSE-0127", "relations": {"requires": [101, 102]}}
