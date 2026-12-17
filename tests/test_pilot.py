@@ -19,12 +19,19 @@ VAULT = ROOT / "vault"
 class Pilot(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.notes, cls.edges, cls.errors = validate(VAULT)
+        cls.all_notes, cls.all_edges, cls.errors = validate(VAULT)
+        cls.notes = {name: d for name, d in cls.all_notes.items()
+                     if d["id"].startswith(("TFKP-DEMO-", "TFKP-PILOT-"))}
+        # Точные равенства и историческая таблица относятся к подграфу пилота.
+        cls.edges = defaultdict(lambda: defaultdict(set))
+        for name in cls.notes:
+            for field, targets in cls.all_edges[name].items():
+                cls.edges[name][field] = targets.intersection(cls.notes)
         cls.n = {int(d["id"].split("-")[-1]): name for name, d in cls.notes.items()}
 
     def test_structure(self):
         self.assertEqual(self.errors, [])
-        self.assertTrue(set(range(1, 49)) <= self.n.keys())
+        self.assertEqual(set(range(1, 60)), set(self.n))
         self.assertEqual(len(self.n), len(self.notes))
         for i, name in self.n.items():
             data = self.notes[name]
@@ -58,8 +65,9 @@ class Pilot(unittest.TestCase):
         self.assertEqual(targets(1, "has_property"), {self.n[4], self.n[11], self.n[46], self.n[51]})
         for i in [2, 3]:
             self.assertFalse(targets(i, "has_property"))
-        for i in self.n:
-            self.assertFalse(targets(i, "uses_in_proof") & targets(i, "implies"))
+        for name in self.all_notes:
+            edges = self.all_edges[name]
+            self.assertFalse(edges["uses_in_proof"] & edges["implies"], name)
 
     def test_domain_diamond(self):
         n = self.n
@@ -177,8 +185,8 @@ class Pilot(unittest.TestCase):
             self.assertEqual(numbered, set(range(1, stop + 1)))
 
     def test_proof_order(self):
-        graph = {name: self.edges[name]["uses_in_proof"] for name in self.notes}
-        self.assertEqual(len(list(TopologicalSorter(graph).static_order())), len(self.notes))
+        graph = {name: self.all_edges[name]["uses_in_proof"] for name in self.all_notes}
+        self.assertEqual(len(list(TopologicalSorter(graph).static_order())), len(self.all_notes))
 
     def test_registry(self):
         rows = (ROOT / "registry/README.md").read_text().splitlines()

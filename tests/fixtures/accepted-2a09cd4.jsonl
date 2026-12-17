@@ -1,0 +1,93 @@
+{"id": "TFKP-DEMO-0001", "sha256": "e7c153a1e8e238ac146ae6e079ba26d966d135d8b032bc3e7e0b8cb04a029761", "relations": {"has_property": [4, 11, 46, 51], "requires": [9]}}
+{"id": "TFKP-DEMO-0002", "sha256": "adf5f922c983e63d9caadc9f6b605f6ef89a112366cd357a698393ce700a0d1f", "relations": {"is_a": [1]}}
+{"id": "TFKP-DEMO-0003", "sha256": "b4e3feea676033c9d6b75a52247bc46bd86ec972bb70ce8d19d378ccb0dd79b9", "relations": {"is_a": [2]}}
+{"id": "TFKP-DEMO-0004", "sha256": "f32e1cf9d7c2ee46652c639dc81b07da780a611032d32a351d9489f349b0d29e", "relations": {}}
+{"id": "TFKP-DEMO-0005", "sha256": "d478bf693146600977ac7fab67b5d25cf0c3ab4ed460bc72bbc424bfed4af374", "relations": {}}
+{"id": "TFKP-DEMO-0006", "sha256": "14dc77812cca0a2da1034d9f683ee252164c18ec5cfa8b1cb306418079cac762", "relations": {"sufficient_for": [5]}}
+{"id": "TFKP-DEMO-0007", "sha256": "09f4405b9ee38b98c4aa648798dc492de6f9bdde98fdacac85d6397901c7515f", "relations": {"requires": [2, 5], "applies_to": [2], "concludes": [6], "uses_in_proof": [17, 23]}}
+{"id": "TFKP-DEMO-0008", "sha256": "57907002f6ba2d1fee58b82374f84df9b89e9ad6e5066267e904b9a824c4a761", "relations": {"example_of": [2]}}
+{"id": "TFKP-PILOT-0009", "sha256": "894a62ca83d40b92a447d912aaad3a75a64e27314253b1a8c92c2069083254a1", "relations": {"has_property": [31]}}
+{"id": "TFKP-PILOT-0010", "sha256": "020e71ea7de4fba566672be5ec51420361a0beb600160295fb27a713e5cedfb0", "relations": {}}
+{"id": "TFKP-PILOT-0011", "sha256": "682d8fdab8962ece298d8864565dc1d2d84a3addfb803558e44d4e67620e24f7", "relations": {"implies": [4]}}
+{"id": "TFKP-PILOT-0012", "sha256": "3a6f8bfaa4fe6a697ac05efb2d34eb9dba7eb40750087e5095a166d6ba23bde6", "relations": {"necessary_for": [11]}}
+{"id": "TFKP-PILOT-0013", "sha256": "6713c4732c7d3f0b434ec9fa60cfcb4f552dc3144d23b2028c0c16b28f79ed54", "relations": {"necessary_for": [11]}}
+{"id": "TFKP-PILOT-0014", "sha256": "fab27433846b621126beb175184a1f30a92af90d917e1efb62a6e700caf09994", "relations": {"requires": [12, 13], "concludes": [11]}}
+{"id": "TFKP-PILOT-0015", "sha256": "b20a36bf841f4bd4ac281de83b89d5c617b77df8f1f42dd1d14c40c8756200d1", "relations": {"requires": [4, 13]}}
+{"id": "TFKP-PILOT-0016", "sha256": "d7c58fec8119efcfccc193bf8c39eebd42e5b18dd634faec8522ca988c3eabd9", "relations": {"counterexample_to": [15]}}
+{"id": "TFKP-PILOT-0017", "sha256": "032ee635673621808516de7362f3a153845ba1063324145b59f92e0d801c3049", "relations": {"requires": [32, 53]}}
+{"id": "TFKP-PILOT-0018", "sha256": "4ec6bf3e639bfafbad415a60f0035a4f48efc5aa21b360826fbc3387e92ed398", "relations": {}}
+{"id": "TFKP-PILOT-0019", "sha256": "0d6001553b6841542dd02a5bb3332cd61405f331db2738396512159ec759d425", "relations": {"requires": [10, 26, 28, 46, 51], "applies_to": [1], "concludes": [58], "uses_in_proof": [14, 18]}}
+{"id": "TFKP-PILOT-0020", "sha256": "b037a53663077d302a83b50a80c1b4d400c0db57c6ed1021f0b43390d5d0761e", "relations": {"requires": [10, 26, 29, 46, 52], "applies_to": [1], "uses_in_proof": [17, 47, 49]}}
+{"id": "TFKP-PILOT-0021", "sha256": "b974082171ece659f8d527b02f266660e65b11a98d8aec3c0eeee3172a1ed6d9", "relations": {"requires": [1, 10, 30], "applies_to": [1], "uses_in_proof": [20]}}
+{"id": "TFKP-PILOT-0022", "sha256": "2183bd12e3c9c1fe411f2688b9a3e910a3b5a627233f12ed56988cdea2a86c8d", "relations": {"requires": [1, 29, 52], "applies_to": [1], "uses_in_proof": [21]}}
+{"id": "TFKP-PILOT-0023", "sha256": "2675495fcd21fbdf6bdc63f6737c71dca7cb0715804509972dc4cb0f6ecb6258", "relations": {"requires": [10, 26, 29, 46, 52], "applies_to": [1], "concludes": [56], "uses_in_proof": [20, 37], "generalizes": [20]}}
+{"id": "TFKP-PILOT-0024", "sha256": "b6b7659c228d59a0a62fec672ff0a57e42dec696643cb0b061560c1badb450a4", "relations": {"requires": [1, 10, 30, 52], "applies_to": [1], "uses_in_proof": [17, 23]}}
+{"id": "TFKP-PILOT-0025", "sha256": "aa8585308cf63b7d31f61a14418b248f4a2ec4c8ff9aed4f1a26945844c41e8c", "relations": {"requires": [4, 26, 58], "concludes": [46], "uses_in_proof": [23, 39]}}
+{"id": "TFKP-PILOT-0026", "sha256": "7e61353b541380c04ba11de00f36440baa4808dcb7406fad0f9694092e390d7d", "relations": {"is_a": [9], "has_property": [28]}}
+{"id": "TFKP-PILOT-0027", "sha256": "3a848eeb665c0d01eb9c67dbff2f139e66979f6d7d9e744d16a02ddef2432e0d", "relations": {"is_a": [9]}}
+{"id": "TFKP-PILOT-0028", "sha256": "37ba5fbb9a92e9498887e09dc8936bdb3e4974af873dbc00492c0ec4a658f75d", "relations": {"requires": [9, 10]}}
+{"id": "TFKP-PILOT-0029", "sha256": "a00a1b1569decbe9e74b4d60bab452246d9ecabfa939c2d843f13b035c2c2a25", "relations": {"is_a": [9]}}
+{"id": "TFKP-PILOT-0030", "sha256": "36f4ff8af2a2f22143e68bdf319ac7fda281f4dbf1b9cdde5ff90376ed4d6883", "relations": {"is_a": [26, 29]}}
+{"id": "TFKP-PILOT-0031", "sha256": "eb3af691be1902f1886415e7dad779839725943fdec8a8b93997ff29552639f0", "relations": {}}
+{"id": "TFKP-PILOT-0032", "sha256": "8324eda57e04469865f63a270295d4d68433a3eade8b07031f20a0043125dd63", "relations": {"requires": [53]}}
+{"id": "TFKP-PILOT-0033", "sha256": "533f6e5ec1db6794bf0fc4c35c43bd6967d2a552c11c5bfab7528fcac783de8a", "relations": {"has_property": [46], "requires": [4, 9]}}
+{"id": "TFKP-PILOT-0034", "sha256": "cbce6ed4f78a067ebd2933e48a3dc61c5fbc26071382158d6c4377a32bdd1694", "relations": {"requires": [4, 9, 32], "equivalent_to": [35]}}
+{"id": "TFKP-PILOT-0035", "sha256": "9635600288f9e07f18a7d722c92a7b2ab8330c88ed449a92a8ef4b816e3be68d", "relations": {"requires": [4, 9, 32]}}
+{"id": "TFKP-PILOT-0036", "sha256": "4126e78b35606ae4570835d5cb4f7f08f811e8503fce9f1477e0a80a7b41669e", "relations": {"requires": [32, 53]}}
+{"id": "TFKP-PILOT-0037", "sha256": "e053ba277f96e3ea0107f6a33e4f9b4d4df63aabcf376aa385284b7ebe3d4d67", "relations": {"requires": [32, 54, 55], "concludes": [46], "uses_in_proof": [14]}}
+{"id": "TFKP-PILOT-0038", "sha256": "feae25938e7a371e966db13fc2233d863162305065029ef0f7ca80e29a728674", "relations": {"requires": [36, 53], "applies_to": [36], "concludes": [46], "uses_in_proof": [37]}}
+{"id": "TFKP-PILOT-0039", "sha256": "5b7c193ac138b543376259d0290c29cd4e479b2f074c3e55bf41a61365e7db3d", "relations": {"requires": [4, 26, 58], "concludes": [34, 35, 46], "uses_in_proof": [17]}}
+{"id": "TFKP-PILOT-0040", "sha256": "880db2b787019fafd39dccb1e794dec681adf8aa8a4ac8bc46d25b97d0c52f54", "relations": {"requires": [4, 26, 32, 58], "concludes": [34], "uses_in_proof": [39]}}
+{"id": "TFKP-PILOT-0041", "sha256": "79358e533e7f2460069c2aa8cf3ad7ee3aa055e535b63189d8adde717a048cb0", "relations": {"requires": [1, 29, 52, 59], "applies_to": [1], "uses_in_proof": [22]}}
+{"id": "TFKP-PILOT-0042", "sha256": "50001fda214fd849fe8476b10b150ae5770566d4cff8a098b7d475917c5748d1", "relations": {"requires": [10, 46, 52], "applies_to": [32], "uses_result": [20, 23, 49]}}
+{"id": "TFKP-PILOT-0043", "sha256": "847cd3ddbca43b64e4e9d06854ed844e127a06d0c747438f3724595512257c84", "relations": {"solves_with": [42]}}
+{"id": "TFKP-PILOT-0044", "sha256": "eb296e85fc3df8415b110a99854ee95c890deb860f1b552ee8a69b119288193c", "relations": {"solves_with": [48]}}
+{"id": "TFKP-PILOT-0045", "sha256": "b6276325ceb496195b86f672c7a20bf535efebd8404486799da1336238c48580", "relations": {}}
+{"id": "TFKP-PILOT-0046", "sha256": "9e1eb7f4abf6e6b203a0fb41ba75da9d745c5c038576b51388c27a23206849a6", "relations": {"requires": [9, 11, 51]}}
+{"id": "TFKP-PILOT-0047", "sha256": "001c242cd77feb96540bc466d0463fb5a1ff43c682f37f17a3420efdde2f7074", "relations": {"requires": [10, 27, 29, 46, 52], "applies_to": [27], "uses_in_proof": [49]}}
+{"id": "TFKP-PILOT-0048", "sha256": "d70fd780384ef804a74d94bfde03ef11cbad70e254e6112dc993eb2befff40a8", "relations": {"requires": [4, 9, 32], "uses_result": [45, 57]}}
+{"id": "TFKP-PILOT-0049", "sha256": "a5369930d178280e9b0ee6a3f4ffa14960f6ad9e77a72e6ecb9ea27f85956569", "relations": {"requires": [10, 26, 29, 46, 52], "applies_to": [1], "uses_in_proof": [14, 18]}}
+{"id": "TFKP-PILOT-0050", "sha256": "9d5552a20ea4d884bbcf79c63fb93cc20c414436a3585ce8d1519e8ab03f8209", "relations": {"requires": [10, 11, 26, 28]}}
+{"id": "TFKP-PILOT-0051", "sha256": "212225eccd98b7611ae15d04597bc271f69dc8dfeb84e0f8cd088de235707bb6", "relations": {"requires": [9, 11]}}
+{"id": "TFKP-PILOT-0052", "sha256": "8424d5d23740ec545e991ed1f65f57fcb7aa9e51756ad86916e25505f13591ac", "relations": {"requires": [9]}}
+{"id": "TFKP-PILOT-0053", "sha256": "99da17337668e0b12e9d846ccc1d47955d2f6b82eb1812a02cc98afb946f613d", "relations": {}}
+{"id": "TFKP-PILOT-0054", "sha256": "7d2c9544a5ea47ce62cba6f77a422d3efc4f0e2e22bd80d038d1e34dbc9ff6f4", "relations": {}}
+{"id": "TFKP-PILOT-0055", "sha256": "cbed20713fe9adfa77c81a3bd87c6c5ead1bedcf737de3146ef763775741d772", "relations": {"requires": [9]}}
+{"id": "TFKP-PILOT-0056", "sha256": "ecb081f6711159f8039b3fd9dba048293ca8a36bc614c0ee43932981105e30b1", "relations": {}}
+{"id": "TFKP-PILOT-0057", "sha256": "d6c4fb1e111811a409bc188e73330e9a3f71577ec04bc423f5a978de39be2f6f", "relations": {"requires": [9, 32, 33], "concludes": [34, 35]}}
+{"id": "TFKP-PILOT-0058", "sha256": "3341e470d0b8957089aa08623013fbb6e9d64d8625a78d3657cba38f20e2d434", "relations": {"requires": [4, 9, 10, 32]}}
+{"id": "TFKP-PILOT-0059", "sha256": "2f526efbf350209b71c636dfe96b856512c6a7cd6c38d8b97f3cca9484c7fcf3", "relations": {"requires": [9]}}
+{"id": "TFKP-COURSE-0101", "sha256": "4879c0387a63b923b8045d8e2b4b15fce2cd673d43a21ec4c009ca9670947ff7", "relations": {}}
+{"id": "TFKP-COURSE-0102", "sha256": "1c71dff389bdb2d0a5a0d5afead848b81e7ebd94ac356ce6d6e8f1c0e0393f12", "relations": {"requires": [101]}}
+{"id": "TFKP-COURSE-0103", "sha256": "09391b8792b4c3605a9dfeb11306af4612a6d6f23112d4b38750a6f9dfd25df3", "relations": {"requires": [101]}}
+{"id": "TFKP-COURSE-0104", "sha256": "7fdc9d1020ecdbd678815321247bd3a9f78edfee7f2d8bb104adfd31f4e23468", "relations": {"requires": [101]}}
+{"id": "TFKP-COURSE-0105", "sha256": "e46630f4f10013e4a2a52f2af692f452ba666ba94835ce78197a07d2501bcd9d", "relations": {"requires": [101]}}
+{"id": "TFKP-COURSE-0106", "sha256": "0eec609149b150ac99de486219c523e1a99e731732dacf46a285301458039543", "relations": {}}
+{"id": "TFKP-COURSE-0107", "sha256": "5ebe3cf4b1eb4aef079f0450c79d5030b7569e54851dec2d5b24dde4794a0c38", "relations": {}}
+{"id": "TFKP-COURSE-0108", "sha256": "19d808b851510af79966807fdea4eb48fc2a2316ce08dc0eb33cdd919628f8c1", "relations": {}}
+{"id": "TFKP-COURSE-0109", "sha256": "15106381a4c36a2ab2d7b9f8f9c17f82ba093fcd6aefadf1af0460671981797d", "relations": {}}
+{"id": "TFKP-COURSE-0110", "sha256": "464449524d37265abcea78e586a83077002573022a70cac8275de4dffbbd119f", "relations": {"requires": [103], "applies_to": [101]}}
+{"id": "TFKP-COURSE-0111", "sha256": "6cee5173baf359fed19655e0bddae161fa952f0ed0980252bc3a7a77b1dabe2f", "relations": {}}
+{"id": "TFKP-COURSE-0112", "sha256": "59cf4a298b84a49b58ae8cf7416e3eb733317a5a7de8aa6326d34b589cdfbe5b", "relations": {}}
+{"id": "TFKP-COURSE-0113", "sha256": "c1f4a9c84d80a59980afe85631f2bbb13ae62f6896acb24f906368532312da84", "relations": {}}
+{"id": "TFKP-COURSE-0114", "sha256": "6c5f6ff426d78f2d7c548b12247bbfaf3ab6b7bc2edfc95fe8b09cce3a899588", "relations": {"is_a": [101]}}
+{"id": "TFKP-COURSE-0127", "sha256": "631493d2a0b04a784b3bc0363ec712966034509c4b4ef12186edb1809199a40b", "relations": {}}
+{"id": "TFKP-COURSE-0128", "sha256": "7a69bee678c739f4c7ac0c1f7f13d1042da22d747dc7bb57c6d0de39ebdc523f", "relations": {"is_a": [127], "has_property": [130]}}
+{"id": "TFKP-COURSE-0129", "sha256": "a4d3f1333ecda2882dfcf25874f2e785ef3f0d3c95559824646b460200a4ff71", "relations": {"is_a": [127]}}
+{"id": "TFKP-COURSE-0130", "sha256": "39825dca46e97be10002faa603dd7a012ef02b702390f12b725b67188030fe60", "relations": {"requires": [127]}}
+{"id": "TFKP-COURSE-0134", "sha256": "f075770a7abf8e64ef7d3f6c771655777ae4b1674180b22bc203423013247b29", "relations": {"applies_to": [101], "uses_result": [106, 108, 109]}}
+{"id": "TFKP-COURSE-0135", "sha256": "e129b701ce9e774125ecfe8bec34d46ad8dce8f0be9b42bd59c68bb866f32458", "relations": {"applies_to": [101], "uses_result": [107, 108, 109, 111, 112, 113]}}
+{"id": "TFKP-COURSE-0136", "sha256": "8bf8f98b3a73d2aaee52dff1a0b62eeb9cc67cae19227ffeec632bf22de87c78", "relations": {"applies_to": [102], "uses_result": [106, 107, 110]}}
+{"id": "TFKP-COURSE-0138", "sha256": "cc2ac080024d31ae9726cd776629227ab114117c28d9f0635399614d703f2506", "relations": {}}
+{"id": "TFKP-COURSE-0139", "sha256": "a9ecc6903fa6df58182658aaab57e8fc2fdeed9780fed31a155331f20814c9d3", "relations": {"uses_result": [111, 113, 138]}}
+{"id": "TFKP-COURSE-0147", "sha256": "7ccdf42581528b7a7824a6254b1ebfdc5db218e538d9bbe5c04999ac25f1ac93", "relations": {"example_of": [129]}}
+{"id": "TFKP-COURSE-0160", "sha256": "28e1946d8a2a5ab76d51cb34b6c856e83573ee6d29f42b4c9a6393bcf7362305", "relations": {"requires": [128]}}
+{"id": "TFKP-COURSE-0161", "sha256": "7cbd9554dd0051760ebc98880f29a5671de5aad95ea9c3be6e31f83754f46cfc", "relations": {"requires": [128]}}
+{"id": "TFKP-COURSE-1101", "sha256": "7f607272561b258f108947ca1efb81d691cdb3d8daa8c61a939d8aec900c9f2c", "relations": {"solves_with": [106, 134]}}
+{"id": "TFKP-COURSE-1102", "sha256": "8995a874ff8560aae1d40deeefaec3b902dbfa3832c1d97d6dd516b84764a470", "relations": {"solves_with": [107, 111, 135]}}
+{"id": "TFKP-COURSE-1103", "sha256": "495684fd03c862b2054f354240f441541f2d3853602c5f4e0f957d72f63edf25", "relations": {"solves_with": [134, 135]}}
+{"id": "TFKP-COURSE-1104", "sha256": "5dbf33b7b6ab2fb4245ff586cb6fecdd8763bf7d50f826beb72109bcfba9a044", "relations": {"solves_with": [134, 135]}}
+{"id": "TFKP-COURSE-1105", "sha256": "c9a3f087e9acaae55ad78498886dde54e6ff1d2dde671be8ce7a1b4abe8af8b4", "relations": {"solves_with": [108, 134]}}
+{"id": "TFKP-COURSE-1106", "sha256": "577e2ee9060f34f4a9f1d487c49d5858abe18c6e58adee757cc738c905e40467", "relations": {"solves_with": [110, 112, 136]}}
+{"id": "TFKP-COURSE-1107", "sha256": "12fec3fd6e064d04b3ab0932451797ddf1ccaf6ec64a1a8cfb2173f0448e5ce3", "relations": {"solves_with": [113, 139]}}
+{"id": "TFKP-COURSE-1110", "sha256": "e2e5db653d5dfae1e565f80a72d33ac901a124e77433588d1fd5e536a1eaddc8", "relations": {"solves_with": [136]}}

@@ -153,6 +153,7 @@ def validate(root):
     files = sorted(p for p in root.rglob("*.md") if not any(
         part.startswith(".") for part in p.relative_to(root).parts))
     targets = {p.stem for p in files} | {p.stem for p in root.rglob("*.base")}
+    targets.update(p.name for p in root.rglob("*.svg"))
     for path in files:
         name, folder = path.stem, path.relative_to(root).parts[0]
         if name.casefold() in names:

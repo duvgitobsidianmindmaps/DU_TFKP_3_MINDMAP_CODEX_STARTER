@@ -4,12 +4,13 @@ from collections import Counter, defaultdict
 from graphlib import TopologicalSorter
 from html import escape
 from itertools import groupby
+from urllib.parse import quote
 
 from .course import COVERAGE, EDGES, FOLDERS, SECTIONS, number
 
 KINDS = dict(zip(FOLDERS, ("Объекты", "Свойства", "Утверждения", "Формулы", "Методы",
                            "Примеры", "Контрпримеры", "Задачи", "Внешние результаты")))
-HEAD = "<!-- Сборка из registry/*.jsonl и принятых заметок. python -m scripts.course --write -->\n"
+HEAD = "<!-- Сборка из registry/*.jsonl и реализованных заметок. python -m scripts.course --write -->\n"
 HOME = "[Сводка и обозначения](../reports/COURSE.md)"
 
 
@@ -37,6 +38,9 @@ def anchor(key):
     return "q-" + key.replace(".", "-").lower()
 
 
+STAGE = {"pilot": "пилот", "implemented": "реализовано", "planned": "проект"}
+
+
 def chapter(index, sec):
     lines = [f"# {sec}. {SECTIONS[sec]}", HOME,
              "Статус «проект» означает, что и текст, и связи требуют сверки. "
@@ -47,15 +51,20 @@ def chapter(index, sec):
             continue
         lines.append(f"## {label} · {len(vs)}")
         for v in vs:
-            status = "проект" if v["implementation"] == "planned" else "пилот · " + v["review"]
+            status = STAGE[v["implementation"]]
+            if v["implementation"] != "planned":
+                status += " · " + v["review"]
             tags = [status]
             if v["implementation"] == "planned":
                 tags.append({"topic_pointer": "указатель темы", "exam_only": "только условие",
                              "unlocated": "нет локатора"}[v["evidence"]])
             if "claim" in v:
                 tags.extend([v["statement_kind"], {"refuted": "ложно", "candidate": "к сверке",
-                             "accepted": "принято", "unresolved": "пробел"}[v["claim"]]])
+                             "accepted": "истинно" if v["implementation"] == "implemented" else "принято", "unresolved": "пробел"}[v["claim"]]])
             title = f"**{escape(v['title'])}**"
+            if v["implementation"] == "implemented":
+                path = quote(FOLDERS[kind] + "/" + v["title"] + ".md")
+                title = f"[{title}](../vault/{path})"
             if v["aliases"]:
                 title += " · " + ", ".join(map(escape, v["aliases"]))
             lines.extend([f"### {v['id']}", title + "<br>\n" + " · ".join(tags)])
@@ -95,7 +104,7 @@ def exam_view(index, questions, book):
                 text.append(escape(q["detail"]))
             if q["issue"]:
                 state += " · " + q["issue"]
-            if q["coverage"] != "pilot":
+            if q["coverage"] not in {"pilot", "reviewed"}:
                 if "доказательство" in q["need"]:
                     text.append("Требуемый ход доказательства ещё не подтверждён в базе.")
                 elif "метод" in q["need"]:
@@ -111,22 +120,22 @@ def exam_view(index, questions, book):
 def summary(index, questions):
     vs = list(index.values())
     planned = [v for v in vs if v["implementation"] == "planned"]
-    present = [v for v in vs if v["implementation"] == "pilot"]
+    present = [v for v in vs if v["implementation"] != "planned"]
     def counts(items):
         return Counter({f: sum(len(v["relations"].get(f, [])) for v in items) for f in EDGES})
     a, b = counts(present), counts(planned)
-    lines = ["# ТФКП · проект реестра второго потока",
-             f"**Вершин — {len(vs)}** · {len(present)} принятых заметок и {len(planned)} будущих. "
-             f"**Прямых связей — {sum(a.values()) + sum(b.values())}** · {sum(a.values())} в пилоте "
-             f"и {sum(b.values())} предложений. Хранилище не изменено.",
-             "[План по PR](PLAN.md) · [Межраздельные связи](DEPENDENCIES.md) · "
+    lines = ["# ТФКП · реестр второго потока",
+             f"**Вершин — {len(vs)}** · {len(present)} реализованных заметок и {len(planned)} будущих. "
+             f"**Прямых связей — {sum(a.values()) + sum(b.values())}** · {sum(a.values())} в YAML "
+             f"и {sum(b.values())} предложений.",
+             "[План по PR](PLAN.md) · [Связность и межраздельные связи](DEPENDENCIES.md) · "
              "[Пробелы и спорные места](GAPS.md) · [Исходные данные и сборка](../registry/README.md#этап-3)",
-             f"Без прямого экзаменационного пункта — {sum(not v['exam'] for v in vs)} вершин. "
+             f"Вершин без прямого экзаменационного пункта — {sum(not v['exam'] for v in vs)}. "
              f"Без теоретического указателя — {sum(v['evidence'] == 'unlocated' for v in vs)}. "
              f"Только условие из экзамена — {sum(v['evidence'] == 'exam_only' for v in vs)}. "
-             "Ни одной новой заметке не присвоен статус verified.",
+             "Сверка содержания и приёмка пользователем учитываются отдельно.",
              "## Будущие вершины по типу",
-             "Столбец «Есть» относится к пилоту. Девять столбцов типов показывают только добавления. "
+             "Столбец «Есть» учитывает все реализованные вершины. Девять столбцов типов показывают только добавления. "
              "У каждой вершины один основной раздел для подсчёта. Применения в других разделах видны в связях и экзамене."]
     stats = []
     for sec in [*SECTIONS, 0]:
@@ -142,6 +151,7 @@ def summary(index, questions):
                   table(["Список", "Пунктов", "Требований", *COVERAGE.values()],
                         [exam_counts(questions, book) for book in ("EX2016", "EXK")]),
                   "«Пилот» означает, что в принятых материалах есть ответ в нужной форме. "
+                  "«Сверено» означает проверку ответа по заданию при наполнении. "
                   "«Часть» оставляет непроверенные варианты. «План» указывает, какой ответ предстоит написать "
                   "и сверить. «Пробел» отмечает препятствие к буквальному выполнению. "
                   "EXK подписан для третьего потока. Программа второго потока взята из согласованных "
@@ -150,14 +160,14 @@ def summary(index, questions):
                   "Номер в ссылке равен цифровой части постоянного ID. Вопросы открываются из вершины, "
                   "из вопроса можно перейти к каждой опоре. Прочерк в обратной карте означает отсутствие "
                   "прямого вопроса. Для методов даны стратегия, ограничения, другой подход и практика.",
-                  "Для пилота действуют исходные ссылки и статусы. Для проекта **все** формулировки и "
+                  "Для пилота действуют исходные ссылки и статусы. Для записей со статусом «проект» все формулировки и "
                   "рёбра предварительные. ST print указывает печатную страницу начала темы из оглавления "
                   "ST, PDF 1–3. ST PDF и MIN PDF указывают места для сверки в файле с единицы. "
                   "Указатель темы не подтверждает конкретный вывод. EX2016 PDF задаёт условие задачи. "
                   "Подробности проверки и границы чтения приведены в [журнале пробелов](GAPS.md).",
                   "## Прямые связи по v1.1",
                   table(["Отношение", "Есть", "В плане"], [[f, a[f], b[f]] for f in EDGES]),
-                  "Использование в доказательстве обозначает предполагаемый ход конкретного варианта. "
+                  "В плане основания доказательства предварительные. В YAML указаны использованные результаты. "
                   "Ни транзитивные выводы, ни обратные связи, ни кандидаты на наследование в числа не входят."])
     return lines
 
@@ -169,17 +179,55 @@ def exam_counts(questions, book):
     return [f"[{book}]({book}.md)", len(base), len(qs), *(count[k] for k in COVERAGE)]
 
 
+def component_sizes(vertices, edges):
+    """Слабые компоненты индуцированного графа, включая одиночные вершины."""
+    adjacent = {uid: set() for uid in vertices}
+    for source, field, target in edges:
+        if source in adjacent and target in adjacent:
+            adjacent[source].add(target)
+            adjacent[target].add(source)
+    unseen = set(adjacent)
+    sizes = []
+    while unseen:
+        stack = [unseen.pop()]
+        size = 0
+        while stack:
+            node = stack.pop()
+            size += 1
+            for other in adjacent[node] & unseen:
+                unseen.remove(other)
+                stack.append(other)
+        sizes.append(size)
+    return sorted(sizes, reverse=True)
+
+
 def dependencies(index):
     pairs = defaultdict(list)
-    for u in index.values():
+    present = {uid for uid, v in index.items() if v["implementation"] != "planned"}
+    direct, cross = [], []
+    for uid, u in index.items():
         for field, targets in u["relations"].items():
             for t in targets:
                 v = index[t]
+                stages = {u["implementation"], v["implementation"]}
+                row = [link(u) + " " + escape(u["title"]), field, link(v) + " " + escape(v["title"])]
+                stage = "planned"
+                if uid in present and t in present:
+                    direct.append((uid, field, t))
+                    stage = "pilot" if stages == {"pilot"} else "implemented"
+                    if len(stages) > 1:
+                        cross.append(row)
                 if u["section"] != v["section"]:
-                    pairs[u["section"], v["section"]].append(
-                        [link(u) + " " + escape(u["title"]), field, link(v) + " " + escape(v["title"]),
-                         "пилот" if u["implementation"] == "pilot" else "проект"])
-    lines = ["# Межраздельные связи", HOME,
+                    pairs[u["section"], v["section"]].append([*row, STAGE[stage]])
+    sizes = component_sizes(present, direct)
+    lines = ["# Карта зависимостей", HOME,
+             "## Реализованный граф",
+             f"Заметок — {len(present)}, прямых рёбер YAML — {len(direct)}. "
+             f"Число компонент слабой связности — {len(sizes)}. Вершин в каждой — {', '.join(map(str, sizes))}. "
+             "Направление опускается только при обходе. План, ссылки в тексте и автоматические выводы исключены.",
+             f"Прямые связи между пилотом и последующими заметками, включая связи внутри разделов ({len(cross)})",
+             table(["Откуда", "Связь", "Куда"], cross),
+             "## Межраздельные связи с учётом плана",
              f"Вне своего раздела заканчиваются {sum(map(len, pairs.values()))} прямых рёбер. "
              "Строка — исходный раздел, столбец — целевой. Направление задано смыслом отношения. "
              "Симметричная эквивалентность записана один раз.",
@@ -264,35 +312,36 @@ def schedule(index):
 
 def plan(index, questions):
     stage, groups, deps = schedule(index)
-    lines = ["# План наполнения · отдельная задача и PR на каждый шаг", HOME,
-             "Начинать только после отдельного разрешения. Каждый шаг опирается на весь принятый пилот. "
-             "В графе «Есть» учтены только его вершины по теме шага, без повторного подсчёта. "
+    lines = ["# План наполнения · шаги и оставшиеся вершины", HOME,
+             "Каждый блок проходит приёмку в отдельном PR. "
+             "В графе «Есть» учтены реализованные вершины шага, без повторного подсчёта. "
              "№801 вводится с №131, №230 после Тейлора, №1125 и №1140 после разбора ветвей. "
              "Поэтому числа шагов отличаются от чисел разделов.",
              "Для каждого шага начать от актуального main после приёмки зависимостей. Найти точные места "
              "в ST, затем в MIN. Выписать кванторы, роли и все группы условий, проверить ход доказательства "
              "и ограничения экзамена. Для внешнего факта достаточно формулировки с источником. "
              "Неподтверждённый вариант оставить открытым, зависимую часть отложить.",
-             "Ниже дан порядок по целям прямых ссылок с учётом уже готового пилота. Это порядок записи, "
-             "а не вывод теорем. При большом объёме допустимы последовательные PR по префиксам очереди. "
-             "Согласовать перенос записи из проекта в готовые при появлении заметки с тем же ID. "
+             "Ниже дан порядок по целям прямых ссылок с учётом всех созданных заметок. Это порядок записи, "
+             "а не вывод теорем. При большом объёме допустимы последовательные PR по блокам со всеми необходимыми основаниями. "
+             "При переносе из плана в реализацию сохранить ID. "
              "Для каждого PR обновить карту, проверить схему, имена, ссылки, статусы и отсутствие "
              "скопированного наследования, прогнать все тесты и приложить сверку по страницам."]
     stats = []
     for sec in SECTIONS:
-        old = [v for v in index.values() if v["implementation"] == "pilot" and v["section"] == sec]
+        old = [v for v in index.values() if v["implementation"] != "planned" and stage[v["id"]] == sec]
         ids = groups[sec]
         items = old + [index[x] for x in ids]
         involved = {v["id"] for v in items}
         qs = [q for q in questions if involved.intersection(q["vertices"] + q.get("extensions", []))]
-        prior = sorted({stage[t] for x in ids for t in deps[x] if stage[t] != sec})
+        prior = sorted({stage[t] for x in ids for ts in index[x]["relations"].values() for t in ts
+                        if index[t]["implementation"] != "pilot" and stage[t] != sec})
         stats.append([sec, SECTIONS[sec], len(old), len(ids), ", ".join(map(str, prior)) or "пилот"])
         lines.extend([f"## {sec}. {SECTIONS[sec]}", "Сверка — " + pages(items, qs),
                       "Порядок — " + links(index, ids), "Приёмка — " + ACCEPTANCE[sec-1]])
         missing = [x for x in ids if not index[x]["sources"]]
         if missing:
             lines.append("Сначала найти теоретический локатор для " + links(index, missing) + ".")
-    lines.insert(4, table(["PR", "Тема", "Есть", "Создать", "Ранние PR по ссылкам"], stats))
+    lines.insert(4, table(["Шаг", "Тема", "Есть", "Создать", "Предыдущие шаги по ссылкам"], stats))
     lines.extend(["## 11. Итоговая приёмка",
                   f"Повторная сверка всех {len(index)} ID без новых вершин. Проверить каждый переход "
                   "из [карты зависимостей](DEPENDENCIES.md) в обоих направлениях просмотра. "
