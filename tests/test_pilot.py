@@ -149,11 +149,16 @@ class Pilot(unittest.TestCase):
             self.assertIs(t["symmetric"], name == "equivalent_to")
             for flag in ("pair", "genealogy", "treeLayout", "declaresChild"):
                 self.assertIs(t[flag], False)
-            t["lineStyle"] = "solid"  # Только в памяти восстанавливаем редакцию 70bddd0.
-        # Отпечаток исходного JSON с сортировкой ключей. Работает и в ZIP без .git.
+        # Принятое пользователем оформление main, 45a494a.
+        self.assertEqual(set(types), set(EDGES))
+        self.assertEqual(len(config["relationshipTypes"]), 15)
+        rings = config["ringColorRules"]
+        self.assertEqual(config["ringColorProperty"], "kind")
+        self.assertEqual({r["value"] for r in rings}, set(FOLDERS))
+        self.assertEqual(len({r["color"] for r in rings}), 9)
         encoded = json.dumps(config, sort_keys=True).encode()
         self.assertEqual(hashlib.sha256(encoded).hexdigest(),
-                         "244075a4298c2688654f1e56837dac81b5350de1c3a6d8d83ef038ac1f36e6fc")
+                         "6c9843de43b6ce1b1312bd2082ac53e8a7d03ea586c243a103f2f39a341b17cd")
 
     def test_provenance(self):
         for i in (13, 15, 16, 24):
