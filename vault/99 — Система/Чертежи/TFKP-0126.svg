@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="455" viewBox="0 0 800 455" role="img">
+<title>Два непересекающихся открытых круга</title>
+<rect width="800" height="455" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="400" y="30" fill="#16324b" text-anchor="middle" font-size="21" font-weight="700">|z| &lt; 1    или    |z − 4| &lt; 2</text>
+<circle cx="178" cy="228" r="78" fill="#d7f2ef" stroke="#007972" stroke-width="3" stroke-dasharray="8 5"/>
+<circle cx="490" cy="228" r="156" fill="#d7f2ef" stroke="#007972" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M41 228 L756 228" stroke="#627890" stroke-width="1.6"/>
+<path d="M178 399 L178 51" stroke="#627890" stroke-width="1.6"/>
+<path d="M756 228 L747 224" stroke="#627890" stroke-width="1.6"/>
+<path d="M178 51 L174 60" stroke="#627890" stroke-width="1.6"/>
+<path d="M756 228 L747 232" stroke="#627890" stroke-width="1.6"/>
+<path d="M178 51 L182 60" stroke="#627890" stroke-width="1.6"/>
+<text x="750" y="217" fill="#465f76" text-anchor="end" font-size="16" font-weight="400">Re</text>
+<text x="190" y="59" fill="#465f76" text-anchor="start" font-size="16" font-weight="400">Im</text>
+<path d="M295 80 L295 390" stroke="#b04020" stroke-width="2" stroke-dasharray="3 5"/>
+<text x="307" y="65" fill="#b04020" text-anchor="middle" font-size="17" font-weight="400">Re z = 3/2</text>
+<text x="78" y="253" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">−1</text>
+<circle cx="178" cy="228" r="4" fill="#007972" stroke="#007972" stroke-width="2"/>
+<text x="193" y="253" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">0</text>
+<text x="267" y="253" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">1</text>
+<text x="321" y="253" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">2</text>
+<circle cx="490" cy="228" r="4" fill="#007972" stroke="#007972" stroke-width="2"/>
+<text x="490" y="253" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">4</text>
+<text x="659" y="253" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">6</text>
+<text x="158" y="179" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">i</text>
+<text x="158" y="287" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">−i</text>
+<text x="400" y="436" fill="#465f76" text-anchor="middle" font-size="17" font-weight="400">Окружности исключены. Прямая Re z = 3/2 не встречает ни один круг.</text>
+</g>
+</svg>

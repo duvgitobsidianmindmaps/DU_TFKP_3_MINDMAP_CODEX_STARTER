@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="484" viewBox="0 0 800 484" role="img">
+<title>Подход к −1 с двух сторон разреза</title>
+<rect width="800" height="484" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="400" y="30" fill="#16324b" text-anchor="middle" font-size="21" font-weight="700">zₙ = −1 + i (−1)ⁿ / n</text>
+<path d="M44 205 L753 205" stroke="#627890" stroke-width="1.6"/>
+<path d="M515 420 L515 52" stroke="#627890" stroke-width="1.6"/>
+<path d="M753 205 L744 201" stroke="#627890" stroke-width="1.6"/>
+<path d="M515 52 L511 61" stroke="#627890" stroke-width="1.6"/>
+<path d="M753 205 L744 209" stroke="#627890" stroke-width="1.6"/>
+<path d="M515 52 L519 61" stroke="#627890" stroke-width="1.6"/>
+<text x="747" y="194" fill="#465f76" text-anchor="end" font-size="16" font-weight="400">Re</text>
+<text x="527" y="60" fill="#465f76" text-anchor="start" font-size="16" font-weight="400">Im</text>
+<path d="M44 205 L515 205" stroke="#b04020" stroke-width="3" stroke-dasharray="9 6"/>
+<circle cx="515" cy="205" r="5" fill="white" stroke="#b04020" stroke-width="2"/>
+<text x="532" y="229" fill="#16324b" text-anchor="middle" font-size="19" font-weight="400">0</text>
+<path d="M509 211 L329 391" stroke="#59449d" stroke-width="1.5"/>
+<circle cx="329" cy="391" r="4" fill="#59449d" stroke="#59449d" stroke-width="2"/>
+<text x="309" y="397" fill="#59449d" text-anchor="end" font-size="17" font-weight="400">z₁</text>
+<path d="M509 202 L329 112" stroke="#007972" stroke-width="1.5"/>
+<circle cx="329" cy="112" r="4" fill="#007972" stroke="#007972" stroke-width="2"/>
+<text x="309" y="118" fill="#007972" text-anchor="end" font-size="17" font-weight="400">z₂</text>
+<path d="M509 207 L329 267" stroke="#59449d" stroke-width="1.5"/>
+<circle cx="329" cy="267" r="4" fill="#59449d" stroke="#59449d" stroke-width="2"/>
+<text x="309" y="273" fill="#59449d" text-anchor="end" font-size="17" font-weight="400">z₃</text>
+<path d="M509 203.5 L329 158.5" stroke="#007972" stroke-width="1.5"/>
+<circle cx="329" cy="158.5" r="4" fill="#007972" stroke="#007972" stroke-width="2"/>
+<text x="309" y="164.5" fill="#007972" text-anchor="end" font-size="17" font-weight="400">z₄</text>
+<path d="M509 206.2 L329 242.2" stroke="#59449d" stroke-width="1.5"/>
+<circle cx="329" cy="242.2" r="4" fill="#59449d" stroke="#59449d" stroke-width="2"/>
+<text x="309" y="248.2" fill="#59449d" text-anchor="end" font-size="17" font-weight="400">z₅</text>
+<path d="M509 204 L329 174" stroke="#007972" stroke-width="1.5"/>
+<circle cx="329" cy="174" r="4" fill="#007972" stroke="#007972" stroke-width="2"/>
+<text x="309" y="180" fill="#007972" text-anchor="end" font-size="17" font-weight="400">z₆</text>
+<circle cx="329" cy="205" r="5" fill="white" stroke="#b04020" stroke-width="2"/>
+<text x="276" y="194" fill="#b04020" text-anchor="end" font-size="17" font-weight="400">−1</text>
+<text x="139" y="100" fill="#007972" text-anchor="middle" font-size="20" font-weight="400">arg z₂ₖ → π</text>
+<text x="143" y="316" fill="#59449d" text-anchor="middle" font-size="20" font-weight="400">arg z₂ₖ₋₁ → −π</text>
+<text x="136" y="189" fill="#b04020" text-anchor="middle" font-size="17" font-weight="400">Разрез ветви</text>
+<text x="530" y="397" fill="#465f76" text-anchor="start" font-size="17" font-weight="400">−i</text>
+<text x="400" y="465" fill="#465f76" text-anchor="middle" font-size="17" font-weight="400">Первые шесть членов. Предел −1 лежит на разрезе, arg(−1) = π.</text>
+</g>
+</svg>

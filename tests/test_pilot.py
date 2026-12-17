@@ -152,12 +152,12 @@ class Pilot(unittest.TestCase):
         for name, style in styles.items():
             t = types[name]
             self.assertEqual(t["lineStyle"], style)
-            self.assertEqual(t["color"], "#50A385")
+            self.assertEqual(t["color"], "#46cb46" if name == "implies" else "#46c846")
             self.assertEqual(t["group"], "Логика")
             self.assertIs(t["symmetric"], name == "equivalent_to")
             for flag in ("pair", "genealogy", "treeLayout", "declaresChild"):
                 self.assertIs(t[flag], False)
-        # Принятое пользователем оформление main, 45a494a.
+        # Утверждённое оформление Relations с этапа 4.2.
         self.assertEqual(set(types), set(EDGES))
         self.assertEqual(len(config["relationshipTypes"]), 15)
         rings = config["ringColorRules"]
@@ -166,7 +166,7 @@ class Pilot(unittest.TestCase):
         self.assertEqual(len({r["color"] for r in rings}), 9)
         encoded = json.dumps(config, sort_keys=True).encode()
         self.assertEqual(hashlib.sha256(encoded).hexdigest(),
-                         "6c9843de43b6ce1b1312bd2082ac53e8a7d03ea586c243a103f2f39a341b17cd")
+                         "6cb0e48c7330555e60db4ea41dc6954c41ad207390f014c8f73f777b4c3faf72")
 
     def test_provenance(self):
         for i in (13, 15, 16, 24):

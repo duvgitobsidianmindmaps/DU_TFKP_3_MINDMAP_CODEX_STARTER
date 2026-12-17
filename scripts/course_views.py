@@ -125,9 +125,9 @@ def summary(index, questions):
         return Counter({f: sum(len(v["relations"].get(f, [])) for v in items) for f in EDGES})
     a, b = counts(present), counts(planned)
     lines = ["# ТФКП · реестр второго потока",
-             f"**Вершин — {len(vs)}** · {len(present)} реализованных заметок и {len(planned)} будущих. "
+             f"**Вершин — {len(vs)}** · реализовано {len(present)}, в плане {len(planned)}. "
              f"**Прямых связей — {sum(a.values()) + sum(b.values())}** · {sum(a.values())} в YAML "
-             f"и {sum(b.values())} предложений.",
+             f"и {sum(b.values())} в плане.",
              "[План по PR](PLAN.md) · [Связность и межраздельные связи](DEPENDENCIES.md) · "
              "[Пробелы и спорные места](GAPS.md) · [Исходные данные и сборка](../registry/README.md#этап-3)",
              f"Вершин без прямого экзаменационного пункта — {sum(not v['exam'] for v in vs)}. "
@@ -341,6 +341,10 @@ def plan(index, questions):
         missing = [x for x in ids if not index[x]["sources"]]
         if missing:
             lines.append("Сначала найти теоретический локатор для " + links(index, missing) + ".")
+            if any(number(x) == 150 for x in missing):
+                lines.append("Общие формулы Виета остаются в плане. "
+                             "Для двучлена достаточно корней единицы и конечной прогрессии. "
+                             "[Проверенные места и границы поиска](GAPS.md#формулы-виета-и-двучлен).")
     lines.insert(4, table(["Шаг", "Тема", "Есть", "Создать", "Предыдущие шаги по ссылкам"], stats))
     lines.extend(["## 11. Итоговая приёмка",
                   f"Повторная сверка всех {len(index)} ID без новых вершин. Проверить каждый переход "

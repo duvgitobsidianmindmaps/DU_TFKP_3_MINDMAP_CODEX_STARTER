@@ -54,6 +54,25 @@ class Registry(unittest.TestCase):
         self.assertEqual(component_sizes(block, original), [27, 7])
         self.assertEqual(component_sizes(block, current), [34])
 
+    def test_pr5_additions_are_preserved(self):
+        # Сохранён старый срез. Расширяем его в памяти до принятого main.
+        fixtures = ROOT / "tests/fixtures"
+        rows = (fixtures / "accepted-2a09cd4.jsonl").read_text().splitlines()
+        accepted = {d["id"]: d for d in map(json.loads, rows)}
+        delta = (fixtures / "added-998a70d.jsonl").read_text().splitlines()
+        for row in map(json.loads, delta):
+            for field, targets in row["relations"].items():
+                prior = accepted[row["id"]]["relations"].setdefault(field, [])
+                self.assertTrue(set(prior).isdisjoint(targets))
+                prior.extend(targets)
+        expected = {(uid, f, self.by_num[n]) for uid, v in accepted.items()
+                    for f, ns in v["relations"].items() for n in ns}
+        current = {(uid, f, t) for uid in accepted
+                   for f, ts in self.index[uid]["relations"].items() for t in ts}
+        self.assertEqual(len(expected), 243)
+        self.assertLessEqual(expected, current)
+        self.assertEqual(component_sizes(set(accepted), expected), [93])
+
     def test_preservation_mutations(self):
         row = json.loads((ROOT / "tests/fixtures/accepted-2a09cd4.jsonl").read_text().splitlines()[0])
         v = self.index[row["id"]]
