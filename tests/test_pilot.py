@@ -1,4 +1,5 @@
 """Регрессии математического пилота и его связи с реестром и экзаменом."""
+import hashlib
 import json
 import re
 import unittest
@@ -23,7 +24,7 @@ class Pilot(unittest.TestCase):
 
     def test_structure(self):
         self.assertEqual(self.errors, [])
-        self.assertTrue(set(range(1, 26)) <= self.n.keys())
+        self.assertTrue(set(range(1, 49)) <= self.n.keys())
         self.assertEqual(len(self.n), len(self.notes))
         for i, name in self.n.items():
             data = self.notes[name]
@@ -54,7 +55,7 @@ class Pilot(unittest.TestCase):
         self.assertEqual(targets(7, "concludes"), {self.n[6]})
         self.assertEqual(targets(7, "uses_in_proof"), {self.n[23], self.n[17]})
         self.assertIn(self.n[18], targets(19, "uses_in_proof"))
-        self.assertEqual(targets(1, "has_property"), {self.n[4], self.n[11], self.n[46]})
+        self.assertEqual(targets(1, "has_property"), {self.n[4], self.n[11], self.n[46], self.n[51]})
         for i in [2, 3]:
             self.assertFalse(targets(i, "has_property"))
         for i in self.n:
@@ -73,24 +74,94 @@ class Pilot(unittest.TestCase):
         for source, field, targets in [
             (34, "equivalent_to", {35}), (35, "equivalent_to", set()),
             (23, "generalizes", {20}), (23, "uses_in_proof", {20, 37}),
-            (25, "uses_in_proof", {39, 23}), (47, "uses_in_proof", {19}),
+            (25, "uses_in_proof", {39, 23}), (47, "uses_in_proof", {49}),
             (41, "uses_in_proof", {22}), (38, "uses_in_proof", {37}),
-            (42, "uses_result", {19, 20, 23}), (43, "solves_with", {42}),
-            (48, "uses_result", {40, 45}), (44, "solves_with", {48}),
+            (42, "uses_result", {49, 20, 23}), (43, "solves_with", {42}),
+            (48, "uses_result", {57, 45}), (44, "solves_with", {48}),
         ]:
             with self.subTest(source=source, field=field):
                 self.assertEqual(self.edges[self.n[source]][field], {self.n[t] for t in targets})
         self.assertIn(self.n[28], self.edges[self.n[19]]["requires"])
-        self.assertIn(self.n[35], self.edges[self.n[25]]["requires"])
+        self.assertIn(self.n[58], self.edges[self.n[25]]["requires"])
         self.assertFalse(self.edges[self.n[28]]["necessary_for"])
+
+    def assert_targets(self, source, field, expected):
+        self.assertEqual(self.edges[self.n[source]][field], {self.n[t] for t in expected},
+                         (source, field))
+
+    def test_cauchy_variants(self):
+        for i, requires, proof in [
+            (19, {26, 28, 10, 46, 51}, {18, 14}),
+            (49, {26, 29, 10, 46, 52}, {18, 14}),
+            (47, {27, 29, 10, 46, 52}, {49}),
+            (50, {26, 28, 10, 11}, set()),
+        ]:
+            self.assert_targets(i, "requires", requires)
+            self.assert_targets(i, "uses_in_proof", proof)
+            self.assert_targets(i, "concludes", {58} if i == 19 else set())
+        self.assert_targets(20, "uses_in_proof", {47, 17, 49})
+        self.assertEqual(self.notes[self.n[19]]["status"], "verified")
+        self.assertEqual(self.notes[self.n[50]]["truth_status"], "unresolved")
+        for locator, target in [("II · PDF 4 · 3", 50), ("II · PDF 4 · 4", 19),
+                                ("I · PDF 1 · 23", 49), ("II · PDF 4 · 5", 47)]:
+            found = {i for i in (19, 49, 47, 50)
+                     if "EXK · " + locator in self.notes[self.n[i]]["exam_refs"]}
+            self.assertEqual(found, {target})
+
+    def test_continuity_and_roles(self):
+        for i in [20, 22, 23, 24, 41, 42, 47, 49]:
+            req = self.edges[self.n[i]]["requires"]
+            self.assertIn(self.n[52], req)
+            self.assertNotIn(self.n[4], req)
+        for i in [17, 32, 36, 38]:
+            self.assertIn(self.n[53], self.edges[self.n[i]]["requires"])
+        for i, requires, concludes in [
+            (37, {32, 54, 55}, {46}), (23, {46, 26, 29, 10, 52}, {56}),
+            (39, {4, 26, 58}, {46, 34, 35}), (25, {4, 26, 58}, {46}),
+            (40, {26, 4, 58, 32}, {34}), (57, {9, 33, 32}, {34, 35}),
+        ]:
+            self.assert_targets(i, "requires", requires)
+            self.assert_targets(i, "concludes", concludes)
+        self.assert_targets(46, "requires", {9, 11, 51})
+        self.assertIn(self.n[59], self.edges[self.n[41]]["requires"])
+
+    def test_logic_edges_keep_canonical_direction(self):
+        expected = {
+            "implies": {(11, 4)}, "necessary_for": {(12, 11), (13, 11)},
+            "sufficient_for": {(6, 5)}, "equivalent_to": {(34, 35)},
+        }
+        ids = {name: i for i, name in self.n.items()}
+        for field, pairs in expected.items():
+            actual = {(i, ids[target]) for i, name in self.n.items()
+                      for target in self.edges[name][field]}
+            self.assertEqual(actual, pairs, field)
+
+    def test_relations_style_only(self):
+        config = json.loads((VAULT / ".obsidian/plugins/relations/data.json").read_text())
+        types = {t["name"]: t for t in config["relationshipTypes"]}
+        styles = {"implies": "solid", "equivalent_to": "double",
+                  "necessary_for": "dashed", "sufficient_for": "dotted"}
+        for name, style in styles.items():
+            t = types[name]
+            self.assertEqual(t["lineStyle"], style)
+            self.assertEqual(t["color"], "#50A385")
+            self.assertEqual(t["group"], "Логика")
+            self.assertIs(t["symmetric"], name == "equivalent_to")
+            for flag in ("pair", "genealogy", "treeLayout", "declaresChild"):
+                self.assertIs(t[flag], False)
+            t["lineStyle"] = "solid"  # Только в памяти восстанавливаем редакцию 70bddd0.
+        # Отпечаток исходного JSON с сортировкой ключей. Работает и в ZIP без .git.
+        encoded = json.dumps(config, sort_keys=True).encode()
+        self.assertEqual(hashlib.sha256(encoded).hexdigest(),
+                         "244075a4298c2688654f1e56837dac81b5350de1c3a6d8d83ef038ac1f36e6fc")
 
     def test_provenance(self):
         for i in (13, 15, 16, 24):
             self.assertEqual(self.notes[self.n[i]]["status"], "verified")
         self.assertIs(self.notes[self.n[15]]["truth_status"], False)
-        self.assertEqual(self.notes[self.n[19]]["status"], "needs_review")
+        self.assertEqual(self.notes[self.n[50]]["status"], "needs_review")
         coverage = (ROOT / "reports/EXAM.md").read_text()
-        self.assertRegex(coverage, r"II · PDF 4 · 3 \| 19 \| Пробел")
+        self.assertRegex(coverage, r"II · PDF 4 · 3 \| 50 \| Пробел")
         for part, stop in [("4.1", 17), ("4.3", 11)]:
             numbered = set()
             for data in self.notes.values():
